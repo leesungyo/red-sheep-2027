@@ -5,26 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f9fd">
   <meta name="description" content="2027년, 소망을 골라 나만의 붉은 양 연하장을 만들고 나눠 보세요.">
-  <meta property="og:title" content="당신의 멋쟁이 2027 정미년 붉은 양 고르기">
+  <meta property="og:title" content="당신의 멋쟁이 2027 정미년 붉은 양 만들기">
   <meta property="og:description" content="새해 소망을 골라 나만의 연하장을 만들어 보세양!">
   <meta property="og:image" content="https://leesungyo.github.io/red-sheep-2027/assets/lamb.jpg">
   <meta name="referrer" content="no-referrer">
-  <title>당신의 멋쟁이 2027 정미년 붉은 양 고르기</title>
+  <title>당신의 멋쟁이 2027 정미년 붉은 양 만들기</title>
   <link rel="icon" href="./assets/eye.svg">
   <link rel="preload" href="./assets/red-sheep.svg" as="image">
-  <link rel="stylesheet" href="./styles/card.css">
-  <script type="module" src="./js/app.js?v=2"></script>
+  <link rel="stylesheet" href="./styles/card.css?v=3">
+  <script type="module" src="./js/app.js?v=3"></script>
 </head>
 <body>
   <main>
     <section id="home" class="screen cover" aria-labelledby="cover-title">
       <h1 id="cover-title" class="sr" data-t="title"></h1>
       <div class="poster" aria-hidden="true">
-        <div class="intro"><span data-t="kicker">당신의 멋쟁이</span></div>
+        <div class="intro">
+          <img class="sheep-head" src="./assets/sheep-head.svg" alt="">
+          <span data-t="kicker">당신의 멋쟁이</span>
+          <img class="sheep-head" src="./assets/sheep-head.svg" alt="">
+        </div>
         <div class="date">
           <img src="./assets/year.svg" alt="">
-          <div class="year-note"><span data-t="year">정미년</span></div>
         </div>
+        <div class="year-note" data-t="year">정미년</div>
         <div class="leap">
           <img class="hero" src="./assets/red-sheep.svg" alt="" fetchpriority="high">
           <svg viewBox="0 0 600 350" class="marks" aria-hidden="true">
@@ -43,13 +47,12 @@
             <text font-size="18" font-weight="1000" letter-spacing="1" fill="currentColor"><textPath href="#curve" textLength="178" lengthAdjust="spacingAndGlyphs">HAPPY NEW YEAR</textPath></text>
           </svg>
         </div>
-        <img class="headline ko-only" src="./assets/headline.svg" alt="">
+        <img class="headline ko-only" src="./assets/headline.svg?v=3" alt="">
         <div class="headline en-only">RED SHEEP</div>
       </div>
       <button class="action start" id="start" data-t="start">시작해양</button>
       <div class="languages" role="group" aria-label="Language">
         <button lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
-        <span aria-hidden="true">/</span>
         <button data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="true">KO</button>
       </div>
     </section>
@@ -95,3 +98,4 @@
   <noscript>이 연하장은 JavaScript를 켜면 이용할 수 있어요. Please enable JavaScript.</noscript>
 </body>
 </html>
+

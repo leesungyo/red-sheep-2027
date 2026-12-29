@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="400" viewBox="990 60 460 400">
+  <title>Red Sheep · 2027</title>
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".24" numOctaves="3" seed="14" result="fibre"/>
+      <feDisplacementMap in="SourceGraphic" in2="fibre" scale="5" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+      <feColorMatrix in="fibre" type="saturate" values="0" result="gray"/>
+      <feComposite in="edge" in2="gray" operator="arithmetic" k1="0" k2="1" k3=".29" k4="-.135" result="print"/>
+      <feComposite in="print" in2="edge" operator="in"/>
+    </filter>
+  </defs>
+  <g id="sheep-head" filter="url(#ink)">
+    <path id="ear-far" fill="#e51838" d="M1293 192Q1323 148 1361 139C1403 130 1451 84 1434 145Q1422 206 1335 229Z"/>
+    <path id="face" fill="#e51838" d="M1007 259Q1038 235 1099 213C1148 163 1245 137 1305 180C1408 287 1290 301 1324 407Q1328 431 1308 442C1286 463 1244 423 1228 407C1210 390 1175 406 1143 343Q1133 331 1134 363L1038 349Z"/>
+    <path id="ear-near" fill="#e51838" d="M1111 218C1049 196 984 122 1012 84C1029 51 1086 98 1130 98C1184 97 1198 135 1229 171L1179 237Z"/>
+    <path id="ear-inner" fill="#f8f9fd" d="M1053 112Q1118 152 1138 151Q1178 181 1182 213Q1178 217 1160 198Q1081 178 1053 112Z"/>
+    <path id="eye" fill="#f8f9fd" d="M1234 279Q1286 284 1280 337Q1235 326 1234 279Z"/>
+    <path id="pupil" fill="#1b191c" d="M1266 304Q1278 306 1274 334L1262 329Q1257 317 1266 304Z"/>
+    <path id="nose" fill="#1b191c" d="M1296 420Q1300 415 1309 423L1323 422Q1320 444 1301 445Z"/>
+  </g>
+</svg>

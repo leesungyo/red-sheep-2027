@@ -1,30 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 738 120" fill="none" stroke="#1b1a20" stroke-linejoin="round" stroke-linecap="round">
-<defs><filter id="press" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="8" result="fibres"/><feDisplacementMap in="SourceGraphic" in2="fibres" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
-<g filter="url(#press)" stroke-width="15">
-<!-- 붉 -->
-<g transform="translate(5 2) rotate(-3 55 55)">
-<path stroke-width="12" d="M19 6L19 35L94 34L95 6 M20 15L93 15"/>
-<path stroke-width="12" d="M8 53L105 52 M56 54L56 64"/>
-<path stroke-width="11.5" d="M13 74L47 73L47 90L14 90L14 108L49 107 M67 74L98 73L97 107"/>
-</g>
-<!-- 은 -->
-<g transform="translate(120 2) rotate(2 55 60)">
-<path stroke-width="17" d="M56 11C9 11 11 47 56 46C100 46 103 10 56 11Z M9 66L105 64 M22 83L22 102L97 102"/>
-</g>
-<!-- 양 -->
-<g transform="translate(259 0) rotate(-3 55 60)" stroke-width="17">
-<path d="M32 13C1 13 1 56 32 55C65 54 65 13 32 13Z M79 10L78 56M81 19L102 19M81 45L102 44 M56 72C9 71 12 107 56 106C101 106 100 73 56 72Z"/>
-</g>
-<!-- 고 -->
-<g transform="translate(397 2) rotate(1 55 60)" stroke-width="20">
-<path d="M16 20Q54 18 94 19L91 70 M51 53L52 92 M10 97L104 96"/>
-</g>
-<!-- 르 -->
-<g transform="translate(516 1) rotate(-2 55 60)" stroke-width="18">
-<path d="M18 15L93 15L93 40L19 41L18 67L96 66M9 98L104 96"/>
-</g>
-<!-- 기 -->
-<g transform="translate(636 0) rotate(2 50 60)" stroke-width="20">
-<path d="M13 20L57 19Q58 65 12 92M87 13L86 103"/>
-</g>
-</g></svg>
+  <title>붉은 양 만들기</title>
+  <defs>
+    <filter id="press" x="-5%" y="-15%" width="110%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="8" result="fibres"/>
+      <feDisplacementMap in="SourceGraphic" in2="fibres" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#press)" stroke-width="17">
+    <!-- 붉: heavier stems, open counters and a common baseline. -->
+    <g id="bulk" transform="translate(4 2) rotate(-1.8 55 55)" fill="#1b1a20" stroke="none">
+      <path fill-rule="evenodd" d="M10 9 Q10 2 19 2 Q28 1 29 7 L29 10 L83 9 Q83 1 92 1 Q102 1 102 9 L101 32 Q101 40 94 40 L18 41 Q11 41 11 34 Z M29 21 L29 29 L83 28 L83 20 Z"/>
+      <path d="M9 46 Q0 46 0 53 Q0 61 10 61 L46 60 Q46 68 54 68 Q64 68 64 60 L102 59 Q112 59 111 52 Q111 45 102 45 Z"/>
+      <path d="M13 66 Q6 66 6 72 Q6 78 13 78 L35 78 L35 84 L14 84 Q6 84 6 91 L6 105 Q6 114 15 114 L48 113 Q55 113 55 107 Q55 101 48 101 L23 102 L23 96 L45 96 Q52 96 52 89 L52 74 Q52 66 44 66 Z"/>
+      <path d="M67 66 Q60 66 60 73 Q60 80 67 80 L87 79 L86 105 Q86 113 95 113 Q104 113 104 105 L105 74 Q105 65 96 65 Z"/>
+    </g>
+    <!-- 은 -->
+    <path transform="translate(124 2) rotate(2 55 60)" d="M56 11C9 11 11 47 56 46C100 46 103 10 56 11Z M9 66L105 64 M22 83L22 102L97 102"/>
+    <!-- 양 -->
+    <path transform="translate(259 0) rotate(-3 55 60)" d="M32 13C1 13 1 56 32 55C65 54 65 13 32 13Z M79 10L78 56M81 19L102 19M81 45L102 44 M56 72C9 71 12 107 56 106C101 106 100 73 56 72Z"/>
+    <!-- 만 -->
+    <path transform="translate(397 1) rotate(1 55 60)" d="M11 13L53 12L52 55L11 56Z M80 11L79 68 M82 35L102 34 M23 77Q22 92 23 103L95 102"/>
+    <!-- 들 -->
+    <g transform="translate(515 2) rotate(-1.5 55 60)">
+      <path stroke-width="15" d="M94 10L18 10L18 33L96 32 M8 52L105 51"/>
+      <path stroke-width="14" d="M17 71L94 70L94 88L18 88L18 106L97 105"/>
+    </g>
+    <!-- 기 -->
+    <path transform="translate(636 0) rotate(2 50 60)" stroke-width="20" d="M13 20L57 19Q58 65 12 92M87 13L86 103"/>
+  </g>
+</svg>

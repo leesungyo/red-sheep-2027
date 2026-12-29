@@ -20,7 +20,7 @@ export const wishes = [
 
 export const labels = {
   ko:{
-    title:'당신의 멋쟁이 2027 정미년 붉은 양 고르기',kicker:'당신의 멋쟁이',year:'정미년',start:'시작해양',
+    title:'당신의 멋쟁이 2027 정미년 붉은 양 만들기',kicker:'당신의 멋쟁이',year:'정미년',start:'시작해양',
     home:'처음으로',tilt:'기울기 켜기',tiltOn:'기울기 끄기',choose:'당신이 가장 이루고 싶은\n소망을 5개까지 골라주세양',
     hint:'가장 중요한 소망부터 골라요. 칩을 잡아 던져 봐도 좋아요!',commit:'선택했어양',limit:'소망은 5개까지 고를 수 있어양!',
     dance:'당신의 2027 정미년\n멋쟁이 양이 오고 있어양…',arrived:'짠! 당신의 2027 소망을 담은\n양이 왔습니다!',
@@ -32,7 +32,7 @@ export const labels = {
     wishes:'새해 소망',forName:'님의 새해 소망',close:'새해 복 많이 받으세요!'
   },
   en:{
-    title:'Pick your dashing red sheep for 2027',kicker:'PICK YOUR DASHING',year:'YEAR OF THE SHEEP',start:'Let’s go!',
+    title:'Make your dashing red sheep for 2027',kicker:'MAKE YOUR DASHING',year:'YEAR OF THE SHEEP',start:'Let’s go!',
     home:'Home',tilt:'Tilt on',tiltOn:'Tilt off',choose:'Pick up to 5 wishes\nfor the year ahead',
     hint:'Pick your biggest wish first. Try tossing the words around!',commit:'All set!',limit:'Pick up to 5 wishes.',
     dance:'Your dashing red sheep\nis on its way…',arrived:'Ta-da! Your 2027 wishes\nhave taken shape!',
