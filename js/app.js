@@ -1,7 +1,7 @@
 import {downloadVector} from './vector.js';
 import {labels,wishes} from './content.js';
 import {toggle,cardHash,cleanName,randomSeed,readCard} from './model.js';
-import {Tilt,WishField} from './physics.js';
+import {Tilt,WishField} from './physics.js?v=2';
 import {dance,prepareInk} from './lamb.js';
 import {postcard,downloadPrint} from './postcard.js';
 
