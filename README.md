@@ -12,7 +12,8 @@
 - `js/content.js`와 `js/motifs.js`에 같은 키로 소망과 도형을 추가합니다.
 - `js/shapes.js`는 3가지 자세를 그리는 벡터 경로입니다.
 - `assets/red-sheep-flat.svg`는 필터 없이 편집할 수 있는 기본 양입니다.
-- `assets/headline.svg`는 메인 제목 '붉은 양 만들기'의 글자 도형입니다. '붉'은 `#bulk` 그룹입니다.
+- `assets/headline.svg`는 메인 제목 '붉은 양 만들기'의 글자 도형입니다.
+- `assets/headline-bouncy.svg`는 10차에서 확정한 한글 레터링의 보존본입니다. 수정하거나 지우지 않습니다.
 - `assets/sheep-head.svg`는 '당신의 멋쟁이' 양옆의 양 머리입니다.
 
 로컬에서는 루트에서 `python3 -m http.server 8080` 실행 후 http://localhost:8080/ 을 엽니다.
