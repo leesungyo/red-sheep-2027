@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 738 120" fill="none" stroke="#1b1a20" stroke-linejoin="round" stroke-linecap="round">
+  <title>붉은 양 만들기</title>
+  <defs>
+    <filter id="press" x="-5%" y="-15%" width="110%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="8" result="fibres"/>
+      <feDisplacementMap in="SourceGraphic" in2="fibres" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#press)" stroke-width="17">
+    <!-- 붉: thick stems, slimmer bars, an open ㅂ and the same cap line and baseline as 은. -->
+    <g id="bulk" transform="translate(3 0) rotate(-.5 55 60)">
+      <path stroke-width="16" d="M21 9L21 37 M91 8L91 37"/>
+      <path stroke-width="12" d="M21 17.5L91 17 M21 38.5L91 38"/>
+      <path stroke-width="13" d="M8 56L105 55 M57 56L57 66"/>
+      <path stroke-width="12" d="M14 73.5L45 73L45 89L15 89.5L15 106L48 105.5"/>
+      <path stroke-width="13" d="M66 74L92 73.5"/>
+      <path stroke-width="16" d="M91 75L90 103"/>
+    </g>
+    <!-- 은 -->
+    <path transform="translate(124 2) rotate(2 55 60)" d="M56 11C9 11 11 47 56 46C100 46 103 10 56 11Z M9 66L105 64 M22 83L22 102L97 102"/>
+    <!-- 양 -->
+    <path transform="translate(259 0) rotate(-3 55 60)" d="M32 13C1 13 1 56 32 55C65 54 65 13 32 13Z M79 10L78 56M81 19L102 19M81 45L102 44 M56 72C9 71 12 107 56 106C101 106 100 73 56 72Z"/>
+    <!-- 만 -->
+    <path transform="translate(397 1) rotate(1 55 60)" d="M11 13L53 12L52 55L11 56Z M80 11L79 68 M82 35L102 34 M23 77Q22 92 23 103L95 102"/>
+    <!-- 들 -->
+    <g transform="translate(515 2) rotate(-1.5 55 60)">
+      <path stroke-width="15" d="M94 10L18 10L18 33L96 32 M8 52L105 51"/>
+      <path stroke-width="14" d="M17 71L94 70L94 88L18 88L18 106L97 105"/>
+    </g>
+    <!-- 기 -->
+    <path transform="translate(636 0) rotate(2 50 60)" stroke-width="20" d="M13 20L57 19Q58 65 12 92M87 13L86 103"/>
+  </g>
+</svg>

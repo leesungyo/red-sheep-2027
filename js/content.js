@@ -21,7 +21,7 @@ export const wishes = [
 export const labels = {
   ko:{
     title:'당신의 멋쟁이 2027 정미년 붉은 양 만들기',kicker:'당신의 멋쟁이',year:'정미년',start:'시작해양',
-    home:'처음으로',reset:'선택 초기화',
+    toHome:'처음으로 돌아가양',reset:'선택 초기화',
     who:'당신의 이름을\n입력해주세양',owner:'이름 또는 닉네임',ownerNote:'입력한 이름은 저장 이미지와 공유 링크에 함께 표시돼요.',ownerNext:'입력했어양',skip:'건너뛰기',
     choose:'당신이 가장 이루고 싶은\n소망을 5개까지 골라주세양',
     hint:'가장 중요한 소망부터 골라요. 칩을 잡아 던져 봐도 좋아요!',commit:'선택했어양',limit:'소망은 5개까지 고를 수 있어양!',
@@ -34,7 +34,7 @@ export const labels = {
   },
   en:{
     title:'Make your dashing red sheep for 2027',kicker:'MAKE YOUR DASHING',year:'YEAR OF THE SHEEP',start:'Let’s go!',
-    home:'Home',reset:'Reset',
+    toHome:'Back to start',reset:'Reset',
     who:'What’s\nyour name?',owner:'Name or nickname',ownerNote:'Your name will appear in the image and the shared link.',ownerNext:'That’s me!',skip:'Skip',
     choose:'Pick up to 5 wishes\nfor the year ahead',
     hint:'Pick your biggest wish first. Try tossing the words around!',commit:'All set!',limit:'Pick up to 5 wishes.',

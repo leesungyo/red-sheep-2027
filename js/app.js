@@ -1,4 +1,4 @@
-import {labels,wishes} from './content.js?v=5';
+import {labels,wishes} from './content.js?v=6';
 import {toggle,cardHash,cleanName,randomSeed,readCard} from './model.js?v=5';
 import {Tilt,WishField,allowMotion} from './physics.js?v=5';
 import {dance,prepareInk} from './lamb.js';
@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id);
 const art=new Image();
 art.src='./assets/lamb.jpg';
 const year=document.querySelector('.date img');
-const state={ids:[],lang:'ko',seed:0,owner:'',name:''};
+const state={ids:[],lang:'ko',seed:0,owner:'',name:'',shared:false};
 let field,tilt,stopDance,noticeTimer;
 let motion=Promise.resolve();
 const t=key=>labels[state.lang][key];
@@ -55,6 +55,15 @@ function select(id) {
   if (state.ids===next) return notify('limit');
   setWishes(next);
 }
+function leaveCard() {
+  if (location.hash) history.replaceState(null,'',location.href.split('#')[0]);
+  // A card opened from a link carries the sender's name. Do not reuse it.
+  if (state.shared) state.owner='';
+  state.shared=false;
+}
+function goHome() {
+  leaveCard();show('home');
+}
 function askName() {
   show('who');
   $('owner').value=state.owner;
@@ -98,7 +107,7 @@ function route() {
     history.replaceState(null,'',location.href.split('#')[0]);
     language(state.lang);show('home');notify('invalid');return;
   }
-  Object.assign(state,card);language(state.lang);result();
+  Object.assign(state,card,{shared:true});language(state.lang);result();
 }
 async function copy() {
   if (location.protocol==='file:') return notify('offline');
@@ -120,15 +129,16 @@ $('who-form').onsubmit=event=>{
   if (state.owner) choose();
 };
 $('skip').onclick=()=>{state.owner='';choose()};
-$('back').onclick=()=>show('home');
+document.querySelectorAll('[data-home]').forEach(el=>el.onclick=goHome);
 $('reset').onclick=()=>setWishes([]);
 $('commit').onclick=begin;
 $('share').onclick=copy;
 $('save').onclick=()=>downloadPrint($('card'),notify);
 $('again').onclick=()=>{
-  history.replaceState(null,'',location.href.split('#')[0]);
+  const shared=state.shared;
+  leaveCard();
   motion=allowMotion();
-  choose();
+  if (shared) askName(); else choose();
 };
 $('name').oninput=()=>{
   state.name=cleanName($('name').value);

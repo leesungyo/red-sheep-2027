@@ -12,8 +12,8 @@
   <title>당신의 멋쟁이 2027 정미년 붉은 양 만들기</title>
   <link rel="icon" href="./assets/eye.svg">
   <link rel="preload" href="./assets/red-sheep.svg" as="image">
-  <link rel="stylesheet" href="./styles/card.css?v=5">
-  <script type="module" src="./js/app.js?v=5"></script>
+  <link rel="stylesheet" href="./styles/card.css?v=6">
+  <script type="module" src="./js/app.js?v=6"></script>
 </head>
 <body>
   <main>
@@ -48,8 +48,8 @@
           </svg>
         </div>
         <div class="headline">
-          <img class="ko-only" src="./assets/headline.svg?v=5" alt="">
-          <span class="en-only">RED SHEEP</span>
+          <img class="ko-only" src="./assets/headline.svg?v=6" alt="">
+          <img class="en-only" src="./assets/headline-en.svg?v=6" alt="">
         </div>
       </div>
       <button class="action start" id="start" data-t="start">시작해양</button>
@@ -67,10 +67,10 @@
         <button class="action" id="owner-next" data-t="ownerNext" disabled></button>
       </form>
       <button class="text-button" id="skip" data-t="skip"></button>
+      <button class="text-button to-home" data-home data-t="toHome"></button>
     </section>
     <section id="choose" class="screen choices" aria-labelledby="wish-title" hidden>
       <header class="choice-head">
-        <button id="back" class="text-button" data-t="home"></button>
         <span class="count" aria-live="polite"><b id="count">0</b> / 5</span>
         <button id="reset" class="text-button" data-t="reset" disabled></button>
       </header>
@@ -78,6 +78,7 @@
       <p class="hint" data-t="hint" id="hint"></p>
       <div class="playfield" id="stage" role="group" aria-labelledby="wish-title" aria-describedby="hint"></div>
       <button class="action" id="commit" data-t="commit" disabled></button>
+      <button class="text-button to-home" data-home data-t="toHome"></button>
     </section>
     <section id="loading" class="screen dance" hidden aria-labelledby="dance-title">
       <div id="ring" aria-hidden="true"></div>
@@ -102,6 +103,7 @@
           <input type="text" id="url" readonly>
         </div>
         <button class="text-button again" id="again" data-t="again"></button>
+        <button class="text-button to-home" data-home data-t="toHome"></button>
       </div>
     </section>
   </main>
