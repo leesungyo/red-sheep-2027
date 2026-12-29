@@ -1,8 +1,8 @@
-import {labels,wishes} from './content.js?v=7';
-import {toggle,cardHash,cleanName,randomSeed,readCard} from './model.js?v=5';
+import {labels,wishes} from './content.js?v=9';
+import {toggle,cardHash,makerHash,cleanName,randomSeed,readCard} from './model.js?v=6';
 import {Tilt,WishField,allowMotion} from './physics.js?v=5';
 import {dance,prepareInk} from './lamb.js';
-import {postcard,downloadPrint} from './postcard.js?v=8';
+import {postcard,downloadPrint} from './postcard.js?v=9';
 
 const $=id=>document.getElementById(id);
 const art=new Image();
@@ -80,11 +80,14 @@ function choose() {
 function draw() {
   $('caption').textContent=postcard($('card'),state,year);
 }
-function urlForCard() {
-  return cardHash(state);
-}
 function result() {
   show('result');
+  // Someone who opens a copied link sees only the card and one button.
+  const {shared,owner}=state;
+  $('result').classList.toggle('visiting',shared);
+  $('result-title').textContent=shared?t(owner?'ownerVisit':'visit').replace('{owner}',()=>owner):t('arrived');
+  $('again').textContent=t(shared?'makeMine':'again');
+  $('again').className=shared?'action':'text-button again';
   $('manual').hidden=true;
   $('name').value=state.name;
   draw();
@@ -94,7 +97,8 @@ function begin() {
   state.seed=randomSeed();
   show('loading');
   stopDance=dance($('ring'),()=>{
-    history.pushState(null,'',urlForCard());
+    state.shared=false;
+    history.pushState(null,'',makerHash(state));
     result();
   });
 }
@@ -107,11 +111,11 @@ function route() {
     history.replaceState(null,'',location.href.split('#')[0]);
     language(state.lang);show('home');notify('invalid');return;
   }
-  Object.assign(state,card,{shared:true});language(state.lang);result();
+  Object.assign(state,card);language(state.lang);result();
 }
 async function copy() {
   if (location.protocol==='file:') return notify('offline');
-  const url=new URL(urlForCard(),location.href).href;
+  const url=new URL(cardHash(state),location.href).href;
   try {
     await navigator.clipboard.writeText(url);notify('copied');
   } catch {
@@ -144,7 +148,7 @@ $('name').oninput=()=>{
   state.name=cleanName($('name').value);
   draw();$('manual').hidden=true;
   // Update the current entry. No server write or analytics event.
-  history.replaceState(null,'',urlForCard());
+  history.replaceState(null,'',makerHash(state));
 };
 window.addEventListener('hashchange',route);
 route();
