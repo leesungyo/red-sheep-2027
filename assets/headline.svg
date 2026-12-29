@@ -3,8 +3,9 @@
 <g filter="url(#press)" stroke-width="15">
 <!-- 붉 -->
 <g transform="translate(5 2) rotate(-3 55 55)">
-<path d="M19 10L19 35L94 34L95 9 M20 20L93 20 M8 51L105 50 M56 53L56 64"/>
-<path stroke-width="12" d="M13 72L47 71L47 87L14 88L14 104L49 104 M67 72L98 72L97 104"/>
+<path stroke-width="12" d="M19 6L19 35L94 34L95 6 M20 15L93 15"/>
+<path stroke-width="12" d="M8 53L105 52 M56 54L56 64"/>
+<path stroke-width="11.5" d="M13 74L47 73L47 90L14 90L14 108L49 107 M67 74L98 73L97 107"/>
 </g>
 <!-- 은 -->
 <g transform="translate(120 2) rotate(2 55 60)">

@@ -87,7 +87,9 @@ export class WishField {
       const textWidth=scale.measureText(b.el.textContent).width;
       const w=Math.floor(clamp(textWidth+h*.78,slot*.67,slot-2));
       b.h=h;b.w=w;
-      b.el.style.cssText='width:'+(w-1)+'px;height:'+(h-1)+'px;font-size:'+px+'px';
+      // Keep long translated labels clear of the rounded border.
+      const fontSize=Math.min(px,px*(w-14)/Math.max(textWidth,1));
+      b.el.style.cssText='width:'+(w-1)+'px;height:'+(h-1)+'px;font-size:'+fontSize+'px';
       b.x=slot*(col+.5);
       b.y=this.quiet?height-h*(row+.5):-h*(row*1.23+1.1)-Math.random()*.15*h;
       b.vx=this.quiet?0:(Math.random()-.5)*380;

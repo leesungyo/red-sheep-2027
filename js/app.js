@@ -17,7 +17,12 @@ function notify(key) {
   clearTimeout(noticeTimer);
   $('notice').textContent=t(key);
   $('notice').classList.add('on');
-  noticeTimer=setTimeout(()=>$('notice').classList.remove('on'),2600);
+  noticeTimer=setTimeout(clearNotice,2600);
+}
+function clearNotice() {
+  clearTimeout(noticeTimer);
+  $('notice').classList.remove('on');
+  $('notice').textContent='';
 }
 function language(lang) {
   state.lang=lang;
@@ -30,7 +35,7 @@ function language(lang) {
 function show(id) {
   tilt?.stop();field?.destroy();stopDance?.();
   field=tilt=stopDance=null;
-  $('notice').classList.remove('on');
+  clearNotice();
   document.querySelectorAll('.screen').forEach(panel=>panel.hidden=panel.id!==id);
   if (id!=='loading') $('ring').replaceChildren();
   const heading=$(id).querySelector('h1,h2');
