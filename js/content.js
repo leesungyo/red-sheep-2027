@@ -1,0 +1,46 @@
+// Keep IDs stable. Old links store these IDs in order of selection.
+export const wishes = [
+  ['health','건강','Health','가뿐한 몸으로 좋아하는 곳까지 걸어가는 한 해가 되길.','May you feel strong enough to go wherever you like.'],
+  ['friend','우정','Friendship','별일 없는 날에도 안부를 건넬 친구가 곁에 있길.','May friends call just to hear your voice.'],
+  ['love','사랑','Love','좋아하는 마음을 아낌없이 주고받는 해가 되길.','May you give and receive love freely.'],
+  ['wealth','재물','Wealth','지갑에도 마음에도 넉넉한 여유가 쌓이길.','May your savings grow and your days feel lighter.'],
+  ['achieve','성취','Success','오래 공들인 일에 기쁜 마침표를 찍을 수 있길.','May you finish something you have long worked for.'],
+  ['study','학업','Study','어제 어려웠던 것이 오늘은 내 것이 되길.','May yesterday’s puzzles click into place today.'],
+  ['job','취업','New job','당신의 가능성을 알아보는 팀을 만나길.','May you find a team that sees your potential.'],
+  ['rise','승진','Promotion','묵묵히 쌓아 온 실력이 더 큰 기회로 이어지길.','May your steady work lead to a bigger role.'],
+  ['move','이직','Job change','더 나답게 일할 수 있는 곳에서 새 출발 하길.','May you start afresh somewhere you can be yourself.'],
+  ['grow','성장','Growth','작은 시도들이 모여 어느새 큰 변화가 되길.','May your small steps add up to something great.'],
+  ['luck','행운','Luck','뜻밖의 좋은 소식이 자주 문을 두드리길.','May good news keep knocking at your door.'],
+  ['free','자유','Freedom','가고 싶은 곳으로 훌쩍 떠날 수 있는 시간이 많아지길.','May you have time to follow your wanderlust.'],
+  ['self','자존감','Self-worth','잘한 날에도 서툰 날에도 스스로의 편이 되어 주길.','May you be on your own side, even on hard days.'],
+  ['passion','열정','Passion','시간 가는 줄 모를 만큼 재미있는 일을 만나길.','May you find work that makes time fly.'],
+  ['change','변화','Change','낯선 선택 하나가 반가운 풍경을 데려오길.','May a new choice lead you to a lovely surprise.'],
+  ['courage','용기','Courage','망설이던 순간에 딱 한 걸음 더 나아갈 힘이 생기길.','May you take that first brave step.']
+].map(([id,ko,en,koText,enText]) => ({id,ko,en,blessing:{ko:koText,en:enText}}));
+
+export const labels = {
+  ko:{
+    title:'당신의 멋쟁이 2027 정미년 붉은 양 고르기',kicker:'당신의 멋쟁이',year:'정미년',start:'시작해양',
+    home:'처음으로',tilt:'기울기 켜기',tiltOn:'기울기 끄기',choose:'당신이 가장 이루고 싶은\n소망을 5개까지 골라주세양',
+    hint:'가장 중요한 소망부터 골라요. 칩을 잡아 던져 봐도 좋아요!',commit:'선택했어양',limit:'소망은 5개까지 고를 수 있어양!',
+    dance:'당신의 2027 정미년\n멋쟁이 양이 오고 있어양…',arrived:'짠! 당신의 2027 소망을 담은\n양이 왔습니다!',
+    name:'이름 또는 닉네임 (선택)',privacy:'입력한 이름은 저장 이미지와 공유 링크에 함께 표시돼요.',
+    vector:'양 SVG 저장',save:'PNG 저장',link:'링크 복사',again:'다시 만들기',copied:'연하장 링크를 복사했어양!',manual:'아래 주소를 길게 눌러 복사해 주세요.',
+    unavailable:'이 기기에서는 기울기를 사용할 수 없어요. 손으로 칩을 움직여 주세요.',
+    denied:'센서가 꺼져 있어요. 손으로도 칩을 움직일 수 있어요.',invalid:'유효하지 않은 연하장 링크예요. 새로 만들어 보세요.',
+    offline:'공개 사이트에서 열면 링크를 공유할 수 있어요.',saving:'이미지를 열면 길게 눌러 저장할 수도 있어요.',error:'저장하지 못했어요. 다시 시도해 주세요.',
+    wishes:'새해 소망',forName:'님의 새해 소망',close:'새해 복 많이 받으세요!'
+  },
+  en:{
+    title:'Pick your dashing red sheep for 2027',kicker:'PICK YOUR DASHING',year:'YEAR OF THE SHEEP',start:'Let’s go!',
+    home:'Home',tilt:'Tilt on',tiltOn:'Tilt off',choose:'Pick up to 5 wishes\nfor the year ahead',
+    hint:'Pick your biggest wish first. Try tossing the words around!',commit:'All set!',limit:'Pick up to 5 wishes.',
+    dance:'Your dashing red sheep\nis on its way…',arrived:'Ta-da! Your 2027 wishes\nhave taken shape!',
+    name:'Name or nickname (optional)',privacy:'Your name will appear in the image and the shared link.',
+    vector:'Save sheep SVG',save:'Save PNG',link:'Copy link',again:'Make another',copied:'Card link copied!',manual:'Press and hold the link to copy it.',
+    unavailable:'Tilt is unavailable here. You can still drag the wishes.',denied:'Motion access is off. You can still drag the wishes.',
+    invalid:'This link is incomplete. Create a new card.',offline:'Open the hosted site to share your card link.',saving:'If the image opens, press and hold to save it.',error:'Could not save. Please try again.',
+    wishes:'New Year wishes',forName:'’s New Year wishes',close:'Happy New Year!'
+  }
+};
+

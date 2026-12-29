@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f9fd">
+  <meta name="description" content="2027년, 소망을 골라 나만의 붉은 양 연하장을 만들고 나눠 보세요.">
+  <meta property="og:title" content="당신의 멋쟁이 2027 정미년 붉은 양 고르기">
+  <meta property="og:description" content="새해 소망을 골라 나만의 연하장을 만들어 보세양!">
+  <meta property="og:image" content="https://leesungyo.github.io/red-sheep-2027/assets/lamb.jpg">
+  <meta name="referrer" content="no-referrer">
+  <title>당신의 멋쟁이 2027 정미년 붉은 양 고르기</title>
+  <link rel="icon" href="./assets/eye.svg">
+  <link rel="preload" href="./assets/red-sheep.svg" as="image">
+  <link rel="stylesheet" href="./styles/card.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <main>
+    <section id="home" class="screen cover" aria-labelledby="cover-title">
+      <h1 id="cover-title" class="sr" data-t="title"></h1>
+      <div class="poster" aria-hidden="true">
+        <div class="intro"><span data-t="kicker">당신의 멋쟁이</span></div>
+        <div class="date">
+          <img src="./assets/year.svg" alt="">
+          <div class="year-note"><span data-t="year">정미년</span></div>
+        </div>
+        <div class="leap">
+          <img class="hero" src="./assets/red-sheep.svg" alt="" fetchpriority="high">
+          <svg viewBox="0 0 600 350" class="marks" aria-hidden="true">
+            <defs>
+              <path id="glint" d="M0-30 Q4-7 8-6 Q13-2 27 0 Q10 3 7 7 Q4 10 0 30 Q-3 11-7 6 Q-11 3-28 0 Q-7-4-6-8 Q-3-13 0-30Z"/>
+              <path id="curve" d="M519 167Q520 254 403 301"/>
+            </defs>
+            <use href="#glint" transform="translate(78 45) rotate(13) scale(.88)"/>
+            <use href="#glint" transform="translate(44 83) rotate(-8) scale(.36)" fill="#e21c3b"/>
+            <use href="#glint" transform="translate(525 119) rotate(-10) scale(.68)" fill="#e21c3b"/>
+            <use href="#glint" transform="translate(556 97) rotate(14) scale(.34)"/>
+            <use href="#glint" transform="translate(247 270) rotate(-12) scale(.55)"/>
+            <g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round">
+              <path d="M118 161 Q79 159 44 142 M109 179 Q86 181 67 177 M112 197 Q98 202 86 205"/>
+            </g>
+            <text font-size="18" font-weight="1000" letter-spacing="1" fill="currentColor"><textPath href="#curve" textLength="178" lengthAdjust="spacingAndGlyphs">HAPPY NEW YEAR</textPath></text>
+          </svg>
+        </div>
+        <img class="headline ko-only" src="./assets/headline.svg" alt="">
+        <div class="headline en-only">RED SHEEP</div>
+      </div>
+      <button class="action start" id="start" data-t="start">시작해양</button>
+      <div class="languages" role="group" aria-label="Language">
+        <button lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+        <span aria-hidden="true">/</span>
+        <button data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="true">KO</button>
+      </div>
+    </section>
+    <section id="choose" class="screen choices" aria-labelledby="wish-title" hidden>
+      <header class="choice-head">
+        <button id="back" class="text-button" data-t="home"></button>
+        <span class="count" aria-live="polite"><b id="count">0</b> / 5</span>
+        <button id="tilt" class="text-button" aria-pressed="false" data-t="tilt"></button>
+      </header>
+      <h2 id="wish-title" data-t="choose"></h2>
+      <p class="hint" data-t="hint" id="hint"></p>
+      <div class="playfield" id="stage" role="group" aria-labelledby="wish-title" aria-describedby="hint"></div>
+      <button class="action" id="commit" data-t="commit" disabled></button>
+    </section>
+    <section id="loading" class="screen dance" hidden aria-labelledby="dance-title">
+      <div id="ring" aria-hidden="true"></div>
+      <h2 id="dance-title" data-t="dance" role="status"></h2>
+    </section>
+    <section id="result" class="screen result" hidden aria-labelledby="result-title">
+      <h2 id="result-title" data-t="arrived"></h2>
+      <figure class="print">
+        <canvas id="card" width="1440" height="1800" role="img"></canvas>
+        <figcaption class="sr" id="caption"></figcaption>
+      </figure>
+      <div class="personal">
+        <label class="sr" for="name" data-t="name"></label>
+        <input type="text" id="name" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="privacy">
+        <p id="privacy" data-t="privacy"></p>
+        <div class="actions">
+          <button class="action" id="save" data-t="save"></button>
+          <button class="action outline" id="share" data-t="link"></button>
+        </div>
+        <div id="manual" hidden>
+          <label for="url" data-t="manual"></label>
+          <input type="text" id="url" readonly>
+        </div>
+        <button class="text-button reset" id="vector" data-t="vector"></button>
+        <button class="text-button reset" id="again" data-t="again"></button>
+      </div>
+    </section>
+  </main>
+  <div class="notice" role="status" aria-live="polite" id="notice"></div>
+  <noscript>이 연하장은 JavaScript를 켜면 이용할 수 있어요. Please enable JavaScript.</noscript>
+</body>
+</html>

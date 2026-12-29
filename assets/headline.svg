@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 738 120" fill="none" stroke="#1b1a20" stroke-linejoin="round" stroke-linecap="round">
+<defs><filter id="press" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="8" result="fibres"/><feDisplacementMap in="SourceGraphic" in2="fibres" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g filter="url(#press)" stroke-width="15">
+<!-- 붉 -->
+<g transform="translate(5 2) rotate(-3 55 55)">
+<path d="M19 10L19 35L94 34L95 9 M20 20L93 20 M8 51L105 50 M56 53L56 64"/>
+<path stroke-width="12" d="M13 72L47 71L47 87L14 88L14 104L49 104 M67 72L98 72L97 104"/>
+</g>
+<!-- 은 -->
+<g transform="translate(120 2) rotate(2 55 60)">
+<path stroke-width="17" d="M56 11C9 11 11 47 56 46C100 46 103 10 56 11Z M9 66L105 64 M22 83L22 102L97 102"/>
+</g>
+<!-- 양 -->
+<g transform="translate(259 0) rotate(-3 55 60)" stroke-width="17">
+<path d="M32 13C1 13 1 56 32 55C65 54 65 13 32 13Z M79 10L78 56M81 19L102 19M81 45L102 44 M56 72C9 71 12 107 56 106C101 106 100 73 56 72Z"/>
+</g>
+<!-- 고 -->
+<g transform="translate(397 2) rotate(1 55 60)" stroke-width="20">
+<path d="M16 20Q54 18 94 19L91 70 M51 53L52 92 M10 97L104 96"/>
+</g>
+<!-- 르 -->
+<g transform="translate(516 1) rotate(-2 55 60)" stroke-width="18">
+<path d="M18 15L93 15L93 40L19 41L18 67L96 66M9 98L104 96"/>
+</g>
+<!-- 기 -->
+<g transform="translate(636 0) rotate(2 50 60)" stroke-width="20">
+<path d="M13 20L57 19Q58 65 12 92M87 13L86 103"/>
+</g>
+</g></svg>
