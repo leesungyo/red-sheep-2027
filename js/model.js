@@ -1,4 +1,4 @@
-import {wishes} from './content.js?v=5';
+import {wishes} from './content.js?v=9';
 
 export const MAX = 5;
 export const byId = new Map(wishes.map(w => [w.id,w]));
@@ -32,6 +32,10 @@ export function cardHash({ids,lang,seed,owner,name}) {
   if (cleanName(name)) data.set('n',cleanName(name));
   return '#'+data.toString();
 }
+// The maker's own address has m=1. The copied link leaves it out, so everyone who opens it is a visitor.
+export function makerHash(card) {
+  return cardHash(card)+'&m=1';
+}
 export function readCard(hash) {
   const data=new URLSearchParams(hash.replace(/^#/,''));
   const ids=(data.get('w') ?? '').split('.');
@@ -42,7 +46,7 @@ export function readCard(hash) {
     || ids.length>MAX || ids.some(id=>!byId.has(id))
     || new Set(ids).size!==ids.length) return null;
   const old=version==='1';
-  return {ids,lang,seed,owner:cleanName(data.get(old?'n':'o')),name:old?'':cleanName(data.get('n'))};
+  return {shared:data.get('m')!=='1',ids,lang,seed,owner:cleanName(data.get(old?'n':'o')),name:old?'':cleanName(data.get('n'))};
 }
 export function describe(card) {
   const {ids,lang}=card;
