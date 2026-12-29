@@ -1,6 +1,6 @@
 import {labels,wishes} from './content.js?v=9';
 import {toggle,cardHash,makerHash,cleanName,randomSeed,readCard} from './model.js?v=6';
-import {Tilt,WishField,allowMotion} from './physics.js?v=5';
+import {Tilt,WishField,allowMotion} from './physics.js?v=6';
 import {dance,prepareInk} from './lamb.js';
 import {postcard,downloadPrint} from './postcard.js?v=9';
 
