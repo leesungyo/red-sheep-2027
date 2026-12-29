@@ -1,4 +1,4 @@
-import {labels,wishes} from './content.js?v=6';
+import {labels,wishes} from './content.js?v=7';
 import {toggle,cardHash,cleanName,randomSeed,readCard} from './model.js?v=5';
 import {Tilt,WishField,allowMotion} from './physics.js?v=5';
 import {dance,prepareInk} from './lamb.js';
