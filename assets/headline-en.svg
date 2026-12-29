@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 738 128" fill="none" stroke="#1b1a20" stroke-linejoin="round" stroke-linecap="round">
+  <title>RED SHEEP</title>
+  <defs>
+    <filter id="press" x="-5%" y="-15%" width="110%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="8" result="fibres"/>
+      <feDisplacementMap in="SourceGraphic" in2="fibres" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#press)">
+    <!-- R -->
+    <path transform="translate(2 0) rotate(-2 38 62)" stroke-width="19" d="M12 109L12 16L38 15C74 15 74 62 38 63L14 64 M38 64L68 109"/>
+    <!-- E -->
+    <path transform="translate(90 0) rotate(1.5 38 62)" stroke-width="19" d="M63 15L12 16L13 109L66 108 M14 62L57 61"/>
+    <!-- D -->
+    <path transform="translate(178 0) rotate(-1 38 62)" stroke-width="19" d="M12 16L13 109L30 109C82 106 80 17 30 15Z"/>
+    <!-- S -->
+    <path transform="translate(300 0) rotate(2 38 62)" stroke-width="19" d="M64 30C54 7 10 9 12 37C14 66 67 55 67 85C66 116 20 117 9 93"/>
+    <!-- H -->
+    <path transform="translate(388 0) rotate(-1.5 38 62)" stroke-width="19" d="M12 14L13 110 M67 13L66 109 M14 62L66 60"/>
+    <!-- E -->
+    <path transform="translate(476 0) rotate(1 38 62)" stroke-width="19" d="M63 15L12 16L13 109L66 108 M14 62L57 61"/>
+    <!-- E -->
+    <path transform="translate(564 0) rotate(-2 38 62)" stroke-width="19" d="M63 15L12 16L13 109L66 108 M14 62L57 61"/>
+    <!-- P -->
+    <path transform="translate(652 0) rotate(1.5 38 62)" stroke-width="19" d="M12 110L12 16L38 15C77 15 77 67 38 68L14 69"/>
+  </g>
+</svg>
