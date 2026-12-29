@@ -1,30 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 738 128" fill="#1b1a20">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 738 128" fill="none" stroke="#1b1a20" stroke-linejoin="round" stroke-linecap="round">
   <title>RED SHEEP</title>
-  <!-- Outlines based on Black Han Sans (SIL OFL 1.1). -->
   <defs>
     <filter id="press" x="-5%" y="-15%" width="110%" height="130%">
-      <feGaussianBlur stdDeviation="2.1" result="soft"/>
-      <feComponentTransfer in="soft" result="round"><feFuncA type="linear" slope="9" intercept="-5.2"/></feComponentTransfer>
       <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="8" result="fibres"/>
-      <feDisplacementMap in="round" in2="fibres" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      <feDisplacementMap in="SourceGraphic" in2="fibres" scale="4" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </defs>
   <g filter="url(#press)">
     <!-- R -->
-    <path transform="translate(7 11) rotate(-1.5 43 54)" d="M68 72 85 108H51L38 76H31V108H0V0H49Q83 0 83 38Q83 64 68 72ZM38 28H31V49H38Q44 49 47 48Q49 47 49 42V35Q49 30 47 29Q44 28 38 28Z"/>
+    <path transform="translate(2 0) rotate(-2 38 62)" stroke-width="19" d="M12 109L12 16L38 15C74 15 74 62 38 63L14 64 M38 64L68 109"/>
     <!-- E -->
-    <path transform="translate(100 8) rotate(1.5 35 54)" d="M62 42H31V28H65L69 0H0V108H69V80H31V67H62Z"/>
+    <path transform="translate(90 0) rotate(1.5 38 62)" stroke-width="19" d="M63 15L12 16L13 109L66 108 M14 62L57 61"/>
     <!-- D -->
-    <path transform="translate(178 12) rotate(-1.5 45 54)" d="M44 108H0V0H44Q57 0 66 3Q75 6 80 12Q85 19 87 29Q90 39 90 54Q90 68 87 79Q85 89 80 95Q75 102 66 105Q57 108 44 108ZM44 28H31V80H44Q51 80 54 79Q56 77 56 71V37Q56 31 54 29Q51 28 44 28Z"/>
+    <path transform="translate(178 0) rotate(-1 38 62)" stroke-width="19" d="M12 16L13 109L30 109C82 106 80 17 30 15Z"/>
     <!-- S -->
-    <path transform="translate(309 8) rotate(2 41 54)" d="M0 106 4 78Q19 82 30 82Q36 82 41 81Q45 81 49 80V72L35 71Q25 70 19 67Q12 65 9 60Q5 56 3 50Q1 44 1 36Q1 25 4 18Q6 10 10 6Q15 1 22 -1Q29 -3 40 -3Q60 -3 77 2L73 29Q59 27 50 27Q41 27 35 28V36L46 37Q56 38 63 41Q70 44 74 48Q79 52 80 58Q82 64 82 72Q82 83 80 90Q77 98 73 102Q70 105 66 107Q62 108 57 109Q52 110 47 110Q42 111 38 111Q27 111 18 109Q9 108 0 106Z"/>
+    <path transform="translate(300 0) rotate(2 38 62)" stroke-width="19" d="M64 30C54 7 10 9 12 37C14 66 67 55 67 85C66 116 20 117 9 93"/>
     <!-- H -->
-    <path transform="translate(399 11) rotate(-1.5 43 54)" d="M86 108V0H55V38H31V0H0V108H31V70H55V108Z"/>
+    <path transform="translate(388 0) rotate(-1.5 38 62)" stroke-width="19" d="M12 14L13 110 M67 13L66 109 M14 62L66 60"/>
     <!-- E -->
-    <path transform="translate(493 9) rotate(1.5 35 54)" d="M62 42H31V28H65L69 0H0V108H69V80H31V67H62Z"/>
+    <path transform="translate(476 0) rotate(1 38 62)" stroke-width="19" d="M63 15L12 16L13 109L66 108 M14 62L57 61"/>
     <!-- E -->
-    <path transform="translate(571 12) rotate(-2 35 54)" d="M62 42H31V28H65L69 0H0V108H69V80H31V67H62Z"/>
+    <path transform="translate(564 0) rotate(-2 38 62)" stroke-width="19" d="M63 15L12 16L13 109L66 108 M14 62L57 61"/>
     <!-- P -->
-    <path transform="translate(648 8) rotate(1.5 41 54)" d="M52 82H31V108H0V0H49Q83 0 83 40Q83 49 81 56Q80 64 76 70Q72 75 66 79Q60 82 52 82ZM38 28H31V54H38Q44 54 47 53Q49 52 49 47V35Q49 30 47 29Q44 28 38 28Z"/>
+    <path transform="translate(652 0) rotate(1.5 38 62)" stroke-width="19" d="M12 110L12 16L38 15C77 15 77 67 38 68L14 69"/>
   </g>
 </svg>
