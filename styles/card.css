@@ -45,7 +45,7 @@ h2{font-size:clamp(1.55rem,min(6.9vw,4.1svh),2.55rem);line-height:1.24;letter-sp
 @keyframes float{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-1.6%)}}
 .marks{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;font-family:Arial,sans-serif}
 /* Both languages share one box, so switching never moves the layout. */
-.headline{display:grid;place-items:center;width:77%;aspect-ratio:738/144;margin-top:-2.8%}
+.headline{display:grid;place-items:center;width:77%;aspect-ratio:738/128;margin-top:-1.8%;transform:rotate(-1deg)}
 .headline img{display:block;width:100%}
 .start{margin-top:clamp(24px,5svh,65px)}
 .languages{display:flex;gap:1px;align-items:center;margin-top:clamp(6px,1.4svh,24px);font:700 .93rem/1.2 Arial,sans-serif}
