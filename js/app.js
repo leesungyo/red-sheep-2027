@@ -1,16 +1,16 @@
-import {downloadVector} from './vector.js';
-import {labels,wishes} from './content.js?v=3';
-import {toggle,cardHash,cleanName,randomSeed,readCard} from './model.js';
-import {Tilt,WishField} from './physics.js?v=2';
+import {labels,wishes} from './content.js?v=5';
+import {toggle,cardHash,cleanName,randomSeed,readCard} from './model.js?v=5';
+import {Tilt,WishField,allowMotion} from './physics.js?v=5';
 import {dance,prepareInk} from './lamb.js';
-import {postcard,downloadPrint} from './postcard.js';
+import {postcard,downloadPrint} from './postcard.js?v=5';
 
 const $=id=>document.getElementById(id);
 const art=new Image();
 art.src='./assets/lamb.jpg';
 const year=document.querySelector('.date img');
-const state={ids:[],lang:'ko',seed:0,name:''};
+const state={ids:[],lang:'ko',seed:0,owner:'',name:''};
 let field,tilt,stopDance,noticeTimer;
+let motion=Promise.resolve();
 const t=key=>labels[state.lang][key];
 
 function notify(key) {
@@ -31,6 +31,7 @@ function language(lang) {
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
   document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
   $('name').placeholder=t('name');
+  $('owner').placeholder=t('owner');
 }
 function show(id) {
   tilt?.stop();field?.destroy();stopDance?.();
@@ -43,23 +44,29 @@ function show(id) {
   if (id!=='home') heading.focus({preventScroll:true});
   window.scrollTo(0,0);
 }
+function setWishes(ids) {
+  state.ids=ids;
+  field.select(ids);
+  $('count').textContent=ids.length;
+  $('commit').disabled=$('reset').disabled=!ids.length;
+}
 function select(id) {
   const next=toggle(state.ids,id);
   if (state.ids===next) return notify('limit');
-  state.ids=next;
-  field.select(next);
-  $('count').textContent=next.length;
-  $('commit').disabled=!next.length;
+  setWishes(next);
+}
+function askName() {
+  show('who');
+  $('owner').value=state.owner;
+  $('owner-next').disabled=!state.owner;
 }
 function choose() {
   show('choose');
-  state.ids=[];state.name='';$('name').value='';
-  $('commit').disabled=true;$('count').textContent='0';
+  state.name='';$('name').value='';
   field=new WishField($('stage'),wishes,state.lang,select);
-  tilt=new Tilt(field,notify,enabled=>{
-    $('tilt').textContent=t(enabled?'tiltOn':'tilt');
-    $('tilt').setAttribute('aria-pressed',String(enabled));
-  });
+  setWishes([]);
+  const sensor=tilt=new Tilt(field);
+  motion.then(()=>sensor.start());
 }
 function draw() {
   $('caption').textContent=postcard($('card'),state,year);
@@ -105,15 +112,22 @@ async function copy() {
 }
 
 document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>language(el.dataset.lang));
-$('start').onclick=choose;
+$('start').onclick=()=>{motion=allowMotion();askName()};
+$('owner').oninput=()=>{$('owner-next').disabled=!cleanName($('owner').value)};
+$('who-form').onsubmit=event=>{
+  event.preventDefault();
+  state.owner=cleanName($('owner').value);
+  if (state.owner) choose();
+};
+$('skip').onclick=()=>{state.owner='';choose()};
 $('back').onclick=()=>show('home');
-$('tilt').onclick=()=>tilt?.toggle();
+$('reset').onclick=()=>setWishes([]);
 $('commit').onclick=begin;
 $('share').onclick=copy;
-$('vector').onclick=()=>downloadVector(state);
 $('save').onclick=()=>downloadPrint($('card'),notify);
 $('again').onclick=()=>{
   history.replaceState(null,'',location.href.split('#')[0]);
+  motion=allowMotion();
   choose();
 };
 $('name').oninput=()=>{
@@ -128,5 +142,3 @@ Promise.allSettled([art.decode(),year.decode()]).then(()=>{
   prepareInk(art);
   if (!$('result').hidden) draw();
 });
-
-

@@ -29,29 +29,31 @@ h2{font-size:clamp(1.55rem,min(6.9vw,4.1svh),2.55rem);line-height:1.24;letter-sp
 .action:disabled{background:#dedee3;color:#73737c;cursor:default}
 .action.outline{background:transparent;color:var(--ink);border:2px solid}
 .text-button,.languages button{font-weight:750;letter-spacing:-.025em;min-height:44px;padding:2px 9px}
-@media (hover:hover){.action:not(:disabled):hover{background:var(--ink);color:white;border-color:var(--ink)}.text-button:hover{color:var(--red)}}
+@media (hover:hover){.action:not(:disabled):hover{background:var(--ink);color:white;border-color:var(--ink)}.text-button:not(:disabled):hover{color:var(--red)}}
 
 /* The poster scales as a unit. The ink and lettering are independent assets. */
 .cover{gap:0;min-height:100svh;overflow:hidden}
 .poster{width:min(108vw,75svh,820px);display:flex;flex-direction:column;align-items:center;position:relative;flex:none;container-type:inline-size}
-.intro{display:flex;align-items:center;justify-content:center;gap:.48em;font-size:clamp(18px,4.4cqw,36px);font-weight:950;letter-spacing:-.05em;white-space:nowrap;line-height:1.25}
+.intro{display:flex;align-items:center;justify-content:space-between;width:10.3em;height:1.36em;font-size:clamp(18px,4.8cqw,36px);font-weight:950;letter-spacing:-.05em;white-space:nowrap;line-height:1.25}
 .sheep-head{display:block;width:1.53em;height:auto;flex:none;transform:rotate(-10deg)}
 .sheep-head:last-child{transform:scaleX(-1) rotate(-10deg)}
 .date{width:61%;margin-top:1.55%}
 .date img{display:block;width:100%;transform:rotate(-2deg)}
-.year-note{margin-top:1.45%;color:var(--red);font-size:clamp(15px,3.7cqw,28px);font-weight:900;line-height:1.12;letter-spacing:.06em;text-indent:.06em;white-space:nowrap}
+.year-note{display:flex;align-items:center;justify-content:center;height:1.16em;margin-top:1.45%;color:var(--red);font-size:clamp(20px,5.3cqw,38px);font-weight:900;line-height:1;letter-spacing:.06em;text-indent:.06em;white-space:nowrap}
 .leap{width:100%;aspect-ratio:600/350;position:relative;margin-top:-1%;color:var(--ink)}
 .hero{position:absolute;width:81%;top:4%;left:9%;transform:rotate(-6deg);animation:float 5s ease-in-out infinite}
 @keyframes float{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-1.6%)}}
 .marks{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;font-family:Arial,sans-serif}
-.headline{display:block;width:77%;margin-top:-1.8%;transform:rotate(-1deg)}
-.headline.en-only{font:1000 12.3cqw/.95 "Arial Black",Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap;transform:rotate(-2deg) scaleY(1.13)}
+/* Both languages share one box, so switching never moves the layout. */
+.headline{display:grid;place-items:center;width:77%;aspect-ratio:738/120;margin-top:-1.8%;transform:rotate(-1deg)}
+.headline img{display:block;width:100%}
+.headline .en-only{font:1000 12.3cqw/.95 "Arial Black",Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap;transform:rotate(-1deg) scaleY(1.13)}
 .start{margin-top:clamp(24px,5svh,65px)}
 .languages{display:flex;gap:1px;align-items:center;margin-top:clamp(6px,1.4svh,24px);font:700 .93rem/1.2 Arial,sans-serif}
 .languages button{color:var(--muted);min-width:44px}
-.languages [aria-pressed=true]{color:var(--red);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-html[lang=en] .year-note{font:900 clamp(13px,3cqw,23px)/1.12 Arial,sans-serif;letter-spacing:.045em}
-html[lang=en] .intro{font:900 4.38cqw/1.22 Arial,sans-serif;letter-spacing:-.035em}
+.languages [aria-pressed=true]{color:var(--red)}
+html[lang=en] .year-note span{font:900 .68em/1 Arial,sans-serif;letter-spacing:.045em}
+html[lang=en] .intro span{font:900 .62em/1 Arial,sans-serif;letter-spacing:-.035em}
 @media(max-width:560px) and (min-aspect-ratio:3/5){.poster{width:min(104vw,69svh)}}
 @media(max-height:650px){.poster{width:min(105vw,68svh)}.start{margin-top:15px}.languages{margin-top:3px}}
 @media(max-height:470px) and (orientation:landscape){.poster{width:57svh}.intro{font-size:15px}.action{min-height:44px;font-size:1rem}}
@@ -61,10 +63,13 @@ html[lang=en] .intro{font:900 4.38cqw/1.22 Arial,sans-serif;letter-spacing:-.035
 .choice-head{display:grid;grid-template-columns:1fr auto 1fr;width:100%;align-items:center;font-size:.96rem}
 .choice-head .text-button:first-child{justify-self:start}
 .choice-head .text-button:last-child{justify-self:end}
-[aria-pressed=true]#tilt,.count b{color:var(--red)}
+.count b{color:var(--red)}
+.text-button:disabled{color:#96969f;cursor:default}
 .count{font-size:1.2rem;font-weight:800;letter-spacing:.03em}
 .choices h2{margin-top:clamp(12px,4svh,44px)}
-.hint,#privacy{font-size:.94rem;letter-spacing:-.02em;margin-top:12px;color:var(--muted);word-break:keep-all;text-wrap:balance}
+.hint,.note{font-size:.94rem;letter-spacing:-.02em;margin-top:12px;color:var(--muted);word-break:keep-all;text-wrap:balance}
+/* Hidden for now. Delete this line to bring the helper text back. */
+.hint{display:none}
 .playfield{position:relative;width:100%;min-height:270px;flex:1;margin:10px 0 clamp(16px,3svh,40px);touch-action:none;isolation:isolate}
 .playfield::after{position:absolute;content:"";inset:auto 4px -3px;height:3px;background:var(--ink);border-radius:70% 10%;transform:rotate(-.12deg)}
 .chip{position:absolute;left:0;top:0;background:var(--paper);border:2px solid var(--ink);font-weight:800;border-radius:80px;white-space:nowrap;letter-spacing:-.035em;line-height:1.1;cursor:grab;touch-action:none;will-change:transform;transition:color .15s,background-color .15s,border-color .15s;-webkit-touch-callout:none}
@@ -75,6 +80,13 @@ html[lang=en] .intro{font:900 4.38cqw/1.22 Arial,sans-serif;letter-spacing:-.035
 @media(max-height:680px){.choices{padding-top:5px;padding-bottom:12px}.choices h2{margin-top:6px;font-size:1.35rem}.hint{margin-top:7px;font-size:.86rem}.playfield{margin-bottom:14px}}
 @media(max-height:490px) and (orientation:landscape){.choices{min-height:400px;max-width:none}.choices h2{white-space:normal;font-size:1.1rem}.hint{display:none}.playfield{min-height:220px}}
 
+/* Name entry */
+.who{gap:clamp(24px,5svh,48px)}
+.who-form{width:min(100%,360px);display:flex;flex-direction:column;align-items:center}
+.who .field{font-size:1.4rem;min-height:56px}
+.who .note{margin-bottom:clamp(24px,5svh,44px)}
+.who .text-button{margin-top:calc(clamp(24px,5svh,48px)*-1 + 10px)}
+
 /* Round dance and postcard */
 .dance{gap:5svh}
 #ring{position:relative;width:min(88vw,59svh,640px);aspect-ratio:1}
@@ -84,11 +96,12 @@ html[lang=en] .intro{font:900 4.38cqw/1.22 Arial,sans-serif;letter-spacing:-.035
 .print{width:min(88vw,43svh,515px);min-width:min(75vw,290px);box-shadow:0 6px 24px #2526371a,0 1px 3px #25263714;transform:rotate(-1.2deg)}
 #card{width:100%;height:auto;display:block}
 .personal{width:min(100%,420px)}
-.personal input{border:0;border-bottom:1.6px solid var(--ink);background:transparent;width:100%;border-radius:0;padding:10px;text-align:center;font-size:1.05rem;font-weight:650;min-height:46px}
-#privacy{font-size:.88rem;margin:8px 0 18px}
+.field{border:0;border-bottom:1.6px solid var(--ink);background:transparent;width:100%;border-radius:0;padding:10px;text-align:center;font-size:1.05rem;font-weight:650;min-height:46px}
+.note{font-size:.75rem;margin:8px 0 18px}
+#manual input{border:0;border-bottom:1.6px solid var(--ink);background:transparent;width:100%;border-radius:0;padding:10px;text-align:center;font-size:1.05rem;font-weight:650;min-height:46px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .actions .action{padding:.45em .3em;font-size:1.07rem;min-height:52px;min-width:0}
-.reset{font-size:.95rem;margin-top:6px;text-decoration:underline;text-underline-offset:4px}
+.again{font-size:.95rem;margin-top:6px;text-decoration:underline;text-underline-offset:4px}
 #manual{margin-top:12px;font-size:.9rem}
 .notice{position:fixed;pointer-events:none;left:50%;bottom:max(17svh,80px);max-width:92%;width:max-content;transform:translateX(-50%);color:white;background:var(--ink);border-radius:16px;padding:14px 20px;font-weight:650;opacity:0;transition:opacity .2s;z-index:8;text-align:center;word-break:keep-all}
 .notice.on{opacity:1}
@@ -107,15 +120,15 @@ html[lang=en] .intro{font:900 4.38cqw/1.22 Arial,sans-serif;letter-spacing:-.035
   .result h2{font-size:1.2rem;line-height:1.18}
   .print{width:min(82vw,calc(80svh - 213px));min-width:min(64vw,205px)}
   .personal input{min-height:42px;padding:6px}
-  #privacy{margin:5px 0 8px;font-size:.84rem}
+  .personal .note{margin:5px 0 8px}
   .actions .action{min-height:46px}
-  .reset{margin-top:0}
+  .again{margin-top:0}
 }
 
 /* Tall phones have room for a larger print and bottom-aligned controls. */
 @media(max-aspect-ratio:3/5) and (min-height:650px) {
   .cover .poster{margin-block:auto}
-  .cover .intro{font-size:5.6cqw}
+  .cover .intro{font-size:5.9cqw}
   .cover .date{margin-top:3.8%;width:65%}
   .cover .year-note{margin-top:2%}
   .cover .leap{margin-block:.5% 3%}

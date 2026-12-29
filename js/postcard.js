@@ -1,5 +1,5 @@
-import {describe,cleanName,variation} from './model.js';
-import {labels} from './content.js';
+import {describe,cleanName,petName,variation} from './model.js?v=5';
+import {labels} from './content.js?v=5';
 import {sheet,lamb} from './lamb.js';
 
 const font=' "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Arial,sans-serif';
@@ -8,12 +8,12 @@ const ink='#1b1a20',accent='#da1735';
 export function postcard(canvas,state,year) {
   const ctx=canvas.getContext('2d');
   const {lang,ids,seed}=state;
-  const name=cleanName(state.name);
+  const owner=cleanName(state.owner),name=petName(state.name,state.lang);
   const t=labels[lang];
   const {words,greeting}=describe(state);
   const rand=variation(seed);
-  const title=name?name+t.forName:t.wishes;
-  const alt=[title,'2027',...words,greeting,t.close].join(' · ');
+  const caption=owner?t.ownerCaption.replace('{owner}',()=>owner):t.caption;
+  const alt=[caption,...(name?[name]:[]),'2027',...words,greeting,t.close].join(' · ');
   canvas.setAttribute('aria-label',alt);
   ctx.fillStyle=sheet(ctx);ctx.fillRect(0,0,1440,1800);
   ctx.textAlign='center';ctx.textBaseline='middle';
@@ -22,9 +22,12 @@ export function postcard(canvas,state,year) {
     if (ctx.measureText(text).width>max) ctx.font=weight+' '+Math.floor(size*max/ctx.measureText(text).width)+'px'+font;
     ctx.fillStyle=color;ctx.fillText(text,720,y);
   }
-  line(title,107,62,900);
-  if (year.naturalWidth) ctx.drawImage(year,377,172,686,204);
-  else line('2027',277,208,1000);
+  // A named sheep gets its own headline between the caption and the year.
+  line(caption,name?80:112,50,750);
+  if (name) line(name,176,98,900);
+  const [w,top]=name?[565,262]:[686,172],h=w*151/508;
+  if (year.naturalWidth) ctx.drawImage(year,720-w/2,top,w,h);
+  else line('2027',top+h/2,h,1000);
   const pose=seed%3;
   ctx.save();ctx.translate(720,858);
   ctx.rotate(rand()*.11-.105);
@@ -58,4 +61,3 @@ export function downloadPrint(canvas,notify) {
     notify('saving');
   },'image/png');
 }
-

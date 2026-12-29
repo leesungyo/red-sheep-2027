@@ -7,13 +7,14 @@
     </filter>
   </defs>
   <g filter="url(#press)" stroke-width="17">
-    <!-- 붉: stroked like its neighbours. Thick stems, slimmer bars, same cap line and baseline. -->
-    <g id="bulk" transform="translate(4 -2) rotate(.5 55 60)">
-      <path stroke-width="16" d="M18 9L18 38 M92 8L92 38"/>
-      <path stroke-width="13" d="M18 20.5L92 19.5 M18 40L92 39 M7 58L104 56.5 M55 58L55 67"/>
-      <path stroke-width="13" d="M14 76L45 75.5L45 91.5L15 92L15 108.5L48 108"/>
-      <path stroke-width="13" d="M65 76L92 75.5"/>
-      <path stroke-width="16" d="M91 77L90 106"/>
+    <!-- 붉: thick stems, slimmer bars, an open ㅂ and the same cap line and baseline as 은. -->
+    <g id="bulk" transform="translate(3 0) rotate(-.5 55 60)">
+      <path stroke-width="16" d="M21 9L21 37 M91 8L91 37"/>
+      <path stroke-width="12" d="M21 17.5L91 17 M21 38.5L91 38"/>
+      <path stroke-width="13" d="M8 56L105 55 M57 56L57 66"/>
+      <path stroke-width="12" d="M14 73.5L45 73L45 89L15 89.5L15 106L48 105.5"/>
+      <path stroke-width="13" d="M66 74L92 73.5"/>
+      <path stroke-width="16" d="M91 75L90 103"/>
     </g>
     <!-- 은 -->
     <path transform="translate(124 2) rotate(2 55 60)" d="M56 11C9 11 11 47 56 46C100 46 103 10 56 11Z M9 66L105 64 M22 83L22 102L97 102"/>

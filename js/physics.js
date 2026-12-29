@@ -284,34 +284,28 @@ export class WishField {
   }
 }
 
-// On iOS the permission request must happen inside the button click.
-export class Tilt {
-  constructor(field,notify,mark) {Object.assign(this,{field,notify,mark})}
-  async toggle() {
-    if (this.listener) return this.stop();
-    const api=window.DeviceOrientationEvent;
-    if (!api || !window.isSecureContext) return this.notify('unavailable');
-    try {
-      if (typeof api.requestPermission==='function' && await api.requestPermission()!=='granted') {
-        this.notify('denied');return;
-      }
-      if (!this.field.active) return;
-      this.listener=e=>{
-        if (e.gamma==null || e.beta==null) return;
-        clearTimeout(this.guard);
-        const angle=(screen.orientation?.angle ?? window.orientation ?? 0)*Math.PI/180;
-        const x=e.gamma*Math.cos(angle)+e.beta*Math.sin(angle);
-        const y=e.beta*Math.cos(angle)-e.gamma*Math.sin(angle);
-        this.field.gravity(clamp(x*52,-1650,1650),clamp(660+y*43,-1650,1750));
-      };
-      this.guard=setTimeout(()=>{this.stop();this.notify('unavailable')},2300);
-      window.addEventListener('deviceorientation',this.listener);this.mark(true);
-    } catch {this.notify('denied')}
-  }
-  stop() {
-    clearTimeout(this.guard);
-    if (this.listener) window.removeEventListener('deviceorientation',this.listener);
-    this.listener=null;this.field.gravity(0,GRAVITY);this.mark(false);
-  }
+// iOS only grants motion access from inside a tap, so call this in a click handler.
+export async function allowMotion() {
+  const api=window.DeviceOrientationEvent;
+  try {await api?.requestPermission?.()} catch {/* Chips still respond to touch. */}
 }
 
+// Tilt is always on. Without a sensor or permission, gravity simply points down.
+export class Tilt {
+  constructor(field) {this.field=field}
+  start() {
+    if (this.listener || !this.field.active || this.field.quiet) return;
+    this.listener=e=>{
+      if (e.gamma==null || e.beta==null) return;
+      const angle=(screen.orientation?.angle ?? window.orientation ?? 0)*Math.PI/180;
+      const x=e.gamma*Math.cos(angle)+e.beta*Math.sin(angle);
+      const y=e.beta*Math.cos(angle)-e.gamma*Math.sin(angle);
+      this.field.gravity(clamp(x*52,-1650,1650),clamp(660+y*43,-1650,1750));
+    };
+    window.addEventListener('deviceorientation',this.listener);
+  }
+  stop() {
+    if (this.listener) window.removeEventListener('deviceorientation',this.listener);
+    this.listener=null;
+  }
+}

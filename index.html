@@ -12,8 +12,8 @@
   <title>당신의 멋쟁이 2027 정미년 붉은 양 만들기</title>
   <link rel="icon" href="./assets/eye.svg">
   <link rel="preload" href="./assets/red-sheep.svg" as="image">
-  <link rel="stylesheet" href="./styles/card.css?v=3">
-  <script type="module" src="./js/app.js?v=3"></script>
+  <link rel="stylesheet" href="./styles/card.css?v=5">
+  <script type="module" src="./js/app.js?v=5"></script>
 </head>
 <body>
   <main>
@@ -28,7 +28,7 @@
         <div class="date">
           <img src="./assets/year.svg" alt="">
         </div>
-        <div class="year-note" data-t="year">정미년</div>
+        <div class="year-note"><span data-t="year">정미년</span></div>
         <div class="leap">
           <img class="hero" src="./assets/red-sheep.svg" alt="" fetchpriority="high">
           <svg viewBox="0 0 600 350" class="marks" aria-hidden="true">
@@ -47,8 +47,10 @@
             <text font-size="18" font-weight="1000" letter-spacing="1" fill="currentColor"><textPath href="#curve" textLength="178" lengthAdjust="spacingAndGlyphs">HAPPY NEW YEAR</textPath></text>
           </svg>
         </div>
-        <img class="headline ko-only" src="./assets/headline.svg?v=4" alt="">
-        <div class="headline en-only">RED SHEEP</div>
+        <div class="headline">
+          <img class="ko-only" src="./assets/headline.svg?v=5" alt="">
+          <span class="en-only">RED SHEEP</span>
+        </div>
       </div>
       <button class="action start" id="start" data-t="start">시작해양</button>
       <div class="languages" role="group" aria-label="Language">
@@ -56,11 +58,21 @@
         <button data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="true">KO</button>
       </div>
     </section>
+    <section id="who" class="screen who" aria-labelledby="who-title" hidden>
+      <h2 id="who-title" data-t="who"></h2>
+      <form id="who-form" class="who-form">
+        <label class="sr" for="owner" data-t="owner"></label>
+        <input class="field" type="text" id="owner" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="owner-note">
+        <p class="note" id="owner-note" data-t="ownerNote"></p>
+        <button class="action" id="owner-next" data-t="ownerNext" disabled></button>
+      </form>
+      <button class="text-button" id="skip" data-t="skip"></button>
+    </section>
     <section id="choose" class="screen choices" aria-labelledby="wish-title" hidden>
       <header class="choice-head">
         <button id="back" class="text-button" data-t="home"></button>
         <span class="count" aria-live="polite"><b id="count">0</b> / 5</span>
-        <button id="tilt" class="text-button" aria-pressed="false" data-t="tilt"></button>
+        <button id="reset" class="text-button" data-t="reset" disabled></button>
       </header>
       <h2 id="wish-title" data-t="choose"></h2>
       <p class="hint" data-t="hint" id="hint"></p>
@@ -79,8 +91,8 @@
       </figure>
       <div class="personal">
         <label class="sr" for="name" data-t="name"></label>
-        <input type="text" id="name" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="privacy">
-        <p id="privacy" data-t="privacy"></p>
+        <input class="field" type="text" id="name" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="privacy">
+        <p class="note" id="privacy" data-t="privacy"></p>
         <div class="actions">
           <button class="action" id="save" data-t="save"></button>
           <button class="action outline" id="share" data-t="link"></button>
@@ -89,8 +101,7 @@
           <label for="url" data-t="manual"></label>
           <input type="text" id="url" readonly>
         </div>
-        <button class="text-button reset" id="vector" data-t="vector"></button>
-        <button class="text-button reset" id="again" data-t="again"></button>
+        <button class="text-button again" id="again" data-t="again"></button>
       </div>
     </section>
   </main>
@@ -98,4 +109,3 @@
   <noscript>이 연하장은 JavaScript를 켜면 이용할 수 있어요. Please enable JavaScript.</noscript>
 </body>
 </html>
-
