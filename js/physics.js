@@ -99,7 +99,7 @@ function pour(bodies,width) {
   const order=[...bodies];
   while(order.length) {
     const [b]=order.splice(Math.floor(Math.random()*order.length),1);
-    b.angle=range(-1.55,1.55);b.turns=0;
+    b.angle=range(-1.55,1.55);
     b.spin=range(-5.2,5.2);
     orient(b);
     let bestY=-Infinity,bestX;
@@ -230,11 +230,8 @@ export class WishField {
   }
   paint() {
     for(const b of this.bodies) {
-      // A capsule is symmetric when flipped. Rotate the label toward the reader.
-      // Hysteresis avoids flickering as a standing chip rocks around 90 degrees.
-      if (Math.abs(b.angle-b.turns*Math.PI)>Math.PI*.54) b.turns=Math.round(b.angle/Math.PI);
-      const angle=b.angle-b.turns*Math.PI;
-      b.el.style.transform='translate3d('+(b.x-b.w/2).toFixed(2)+'px,'+(b.y-b.h/2).toFixed(2)+'px,0) rotate('+angle.toFixed(4)+'rad)';
+      // The label is printed on the chip, so it turns with it and may land upside down.
+      b.el.style.transform='translate3d('+(b.x-b.w/2).toFixed(2)+'px,'+(b.y-b.h/2).toFixed(2)+'px,0) rotate('+b.angle.toFixed(4)+'rad)';
     }
   }
   drag(b) {
