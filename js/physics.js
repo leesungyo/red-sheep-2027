@@ -72,7 +72,7 @@ function solve(a,b,nx,ny,x,y,depth) {
   const normal=(closing>115?1.26:1)*closing/k;
   const at=ax*nx+ay*ny,bt=bx*nx+by*ny;
   const along=vy*nx-vx*ny-normal*(an*at*ia+bn*bt*ib);
-  const friction=clamp(along/(ma+mb+ia*at*at+ib*bt*bt),-.64*normal,.64*normal);
+  const friction=clamp(along/(ma+mb+ia*at*at+ib*bt*bt),-.3*normal,.3*normal);
   const jx=nx*normal-ny*friction,jy=ny*normal+nx*friction;
   if (ma) {
     a.vx-=ma*jx;a.vy-=ma*jy;a.spin-=ia*(an*normal+at*friction);
@@ -202,11 +202,13 @@ export class WishField {
   }
   step(dt) {
     this.elapsed+=dt;
-    const roof=this.elapsed>1.3?0:-10000;
+    const landed=this.elapsed>1.3,roof=landed?0:-10000;
+    // Chips always pour down first, even on a phone lying flat.
+    const gx=landed?this.gx:0,gy=landed?this.gy:GRAVITY;
     for(const b of this.bodies) {
       if (b.held) continue;
-      b.vx=clamp((b.vx+this.gx*dt)*.998,-1500,1500);
-      b.vy=clamp((b.vy+this.gy*dt)*.998,-1700,1700);
+      b.vx=clamp((b.vx+gx*dt)*.998,-1500,1500);
+      b.vy=clamp((b.vy+gy*dt)*.998,-1700,1700);
       b.spin=clamp(b.spin*.988,-11,11);
       b.angle+=b.spin*dt;
       b.x+=b.vx*dt;b.y+=b.vy*dt;
@@ -295,14 +297,24 @@ export class Tilt {
     this.listener=e=>{
       if (e.gamma==null || e.beta==null) return;
       const angle=(screen.orientation?.angle ?? window.orientation ?? 0)*Math.PI/180;
-      const x=e.gamma*Math.cos(angle)+e.beta*Math.sin(angle);
-      const y=e.beta*Math.cos(angle)-e.gamma*Math.sin(angle);
-      this.field.gravity(clamp(x*52,-1650,1650),clamp(660+y*43,-1650,1750));
+      // The part of real gravity that lies in the screen. Near upright, gamma jumps
+      // but cos(beta) is close to zero, so the pull stays steady.
+      const beta=e.beta*Math.PI/180,gamma=e.gamma*Math.PI/180;
+      const right=Math.cos(beta)*Math.sin(gamma),down=Math.sin(beta);
+      const x=right*Math.cos(angle)+down*Math.sin(angle);
+      const y=down*Math.cos(angle)-right*Math.sin(angle);
+      const p=this.pull??={x,y};
+      p.x+=(x-p.x)*.25;p.y+=(y-p.y)*.25;
+      // Ignore hand tremor so a phone held still lets the chips rest.
+      if (this.sent && Math.hypot(p.x-this.sent.x,p.y-this.sent.y)<.03) return;
+      this.sent={...p};
+      // Chips fill the stage width and interlock, so sideways pull gets a boost.
+      this.field.gravity(p.x*GRAVITY*1.8,p.y*GRAVITY);
     };
     window.addEventListener('deviceorientation',this.listener);
   }
   stop() {
     if (this.listener) window.removeEventListener('deviceorientation',this.listener);
-    this.listener=null;
+    this.listener=this.pull=this.sent=null;
   }
 }
