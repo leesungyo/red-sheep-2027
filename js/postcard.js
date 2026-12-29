@@ -3,6 +3,8 @@ import {labels} from './content.js?v=5';
 import {sheet,lamb} from './lamb.js';
 
 const font=' "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Arial,sans-serif';
+// The big 2027 above the sheep is hidden for now. Set this to true to bring it back.
+const showYear=false;
 const ink='#1b1a20',accent='#da1735';
 // The preview is the export itself: one 4:5 print at 1440 x 1800.
 export function postcard(canvas,state,year) {
@@ -22,12 +24,17 @@ export function postcard(canvas,state,year) {
     if (ctx.measureText(text).width>max) ctx.font=weight+' '+Math.floor(size*max/ctx.measureText(text).width)+'px'+font;
     ctx.fillStyle=color;ctx.fillText(text,720,y);
   }
-  // A named sheep gets its own headline between the caption and the year.
-  line(caption,name?80:112,50,750);
-  if (name) line(name,176,98,900);
-  const [w,top]=name?[565,262]:[686,172],h=w*151/508;
-  if (year.naturalWidth) ctx.drawImage(year,720-w/2,top,w,h);
-  else line('2027',top+h/2,h,1000);
+  if (showYear) {
+    line(caption,name?80:112,50,750);
+    if (name) line(name,176,98,900);
+    const [w,top]=name?[565,262]:[686,172],h=w*151/508;
+    if (year.naturalWidth) ctx.drawImage(year,720-w/2,top,w,h);
+    else line('2027',top+h/2,h,1000);
+  } else {
+    // The sheep's name takes the size and place of the hidden 2027.
+    line(caption,name?100:230,name?54:66,750);
+    if (name) line(name,290,212,900);
+  }
   const pose=seed%3;
   ctx.save();ctx.translate(720,858);
   ctx.rotate(rand()*.11-.105);

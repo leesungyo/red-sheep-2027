@@ -2,7 +2,7 @@ import {labels,wishes} from './content.js?v=7';
 import {toggle,cardHash,cleanName,randomSeed,readCard} from './model.js?v=5';
 import {Tilt,WishField,allowMotion} from './physics.js?v=5';
 import {dance,prepareInk} from './lamb.js';
-import {postcard,downloadPrint} from './postcard.js?v=5';
+import {postcard,downloadPrint} from './postcard.js?v=8';
 
 const $=id=>document.getElementById(id);
 const art=new Image();
