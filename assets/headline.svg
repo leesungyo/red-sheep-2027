@@ -1,26 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 738 128" fill="#1b1a20">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -6 738 128" fill="none" stroke="#1b1a20" stroke-linejoin="round" stroke-linecap="round">
   <title>붉은 양 만들기</title>
-  <!-- Outlines based on Black Han Sans (SIL OFL 1.1). -->
   <defs>
     <filter id="press" x="-5%" y="-15%" width="110%" height="130%">
-      <feGaussianBlur stdDeviation="2.1" result="soft"/>
-      <feComponentTransfer in="soft" result="round"><feFuncA type="linear" slope="9" intercept="-5.2"/></feComponentTransfer>
       <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="8" result="fibres"/>
-      <feDisplacementMap in="round" in2="fibres" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      <feDisplacementMap in="SourceGraphic" in2="fibres" scale="4" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </defs>
   <g filter="url(#press)">
     <!-- 붉 -->
-    <path transform="translate(7 11) rotate(-1.5 52 54)" d="M101 0V34H3V0H30V4H74V0ZM74 21V17H30V21ZM104 53H65V58H101V108H74V74H57V66H52V89H28V94H54V108H3V76H28V71H3V58H38V53H0V38H104Z"/>
+    <g transform="translate(3 0) rotate(-1 56 57)">
+      <path stroke-width="16" d="M19 9L19 37.5 M95 8L95 37.5"/>
+      <path stroke-width="13.5" d="M19 19.5L95 19 M19 38L95 37.5"/>
+      <path stroke-width="14.5" d="M8 56.5L107 55.5"/>
+      <path stroke-width="13.5" d="M14 74L43 73.5L43 90L15 90.5L15 107L51 106.5"/>
+      <path stroke-width="14.5" d="M63 57L63 73.5L95 73"/>
+      <path stroke-width="16" d="M95 74L94 105"/>
+    </g>
     <!-- 은 -->
-    <path transform="translate(119 8) rotate(1.5 52 54)" d="M101 23Q101 13 94 6Q87 0 77 0H27Q16 0 9 6Q3 13 3 23Q3 34 9 41Q16 47 27 47H77Q87 47 94 41Q101 34 101 23ZM33 27Q32 27 31 26Q30 25 30 23Q30 22 31 21Q32 20 33 20H70Q72 20 73 21Q74 22 74 23Q74 25 73 26Q72 27 70 27ZM103 52H0V72H103ZM30 87V78H3V108H101V87Z"/>
+    <g transform="translate(125 1) rotate(1.5 56 57)">
+      <path stroke-width="17" d="M56 9.5C81 9.5 97 16 97 26C97 36 81 42.5 56 42.5C31 42.5 15 36 15 26C15 16 31 9.5 56 9.5Z"/>
+      <path stroke-width="17" d="M9 64L105 63 M21 84L21 103L98 102.5"/>
+    </g>
     <!-- 양 -->
-    <path transform="translate(254 12) rotate(-2 56 54)" d="M0 27Q0 14 9 7Q17 -1 32 -1Q48 -1 56 7Q65 14 65 27V33Q65 46 56 53Q48 61 32 61Q17 61 9 53Q0 46 0 33ZM101 -1H74V60H101V52H112V33H101V25H112V7H101ZM27 34Q27 37 29 38Q30 39 32 39Q35 39 36 38Q37 37 37 34V26Q37 23 36 22Q35 21 32 21Q30 21 29 22Q27 23 27 26ZM101 86Q101 76 94 70Q88 64 78 64H26Q16 64 9 70Q3 76 3 86Q3 96 9 102Q16 108 26 108H78Q88 108 94 102Q101 96 101 86ZM71 83Q72 83 73 84Q74 85 74 86Q74 87 73 88Q72 89 71 89H33Q32 89 31 88Q30 87 30 86Q30 85 31 84Q32 83 33 83Z"/>
+    <g transform="translate(261 0) rotate(-1.5 56 57)">
+      <path stroke-width="17" d="M34 11C49 11 58 19 58 32C58 45 49 53 34 53C19 53 10 45 10 32C10 19 19 11 34 11Z"/>
+      <path stroke-width="17" d="M83 10L82 58 M84 24L104 24 M83 44L104 44"/>
+      <path stroke-width="17" d="M57 74.5C81 74.5 95 80 95 89C95 98 81 103.5 57 103.5C33 103.5 19 98 19 89C19 80 33 74.5 57 74.5Z"/>
+    </g>
     <!-- 만 -->
-    <path transform="translate(398 8) rotate(1.5 56 54)" d="M101 -1H74V73H101V45H112V23H101ZM0 65H64V0H0ZM27 43V22H37V43ZM3 71V108L101 108V86H30V71Z"/>
+    <g transform="translate(397 1) rotate(1 56 57)">
+      <path stroke-width="17" d="M12 12L54 11L54 53L12 54Z M82 10L81 66 M83 36L104 35.5 M22 76L22 103L98 102.5"/>
+    </g>
     <!-- 들 -->
-    <path transform="translate(517 11) rotate(-1.5 52 54)" d="M3 33H101V19H30V15H101V1H3ZM0 53H103V38H0ZM101 90V57H3V72H74V76H3V108H102V94H30V90Z"/>
+    <g transform="translate(516 1) rotate(-1 56 57)">
+      <path stroke-width="15" d="M95 10.5L18 11L18 32.5L97 32 M8 52.5L106 51.5"/>
+      <path stroke-width="14.5" d="M17 71.5L95 71L95 88L18 88.5L18 105.5L98 105"/>
+    </g>
     <!-- 기 -->
-    <path transform="translate(629 8) rotate(2 51 54)" d="M75 -1V108H102V-1ZM3 104Q21 104 34 94Q48 84 55 65Q63 47 63 22V0H1V22H36Q36 44 30 58Q24 71 16 77Q8 82 0 82Z"/>
+    <g transform="translate(637 0) rotate(1.5 56 57)">
+      <path stroke-width="17.5" d="M12 18L59 17Q60 64 14 95 M89 10L88 104"/>
+    </g>
   </g>
 </svg>
