@@ -34,21 +34,22 @@ h2{font-size:clamp(1.55rem,min(6.9vw,4.1svh),2.55rem);line-height:1.24;letter-sp
 /* The poster scales as a unit. The ink and lettering are independent assets. */
 .cover{gap:0;min-height:100svh;overflow:hidden}
 .poster{width:min(108vw,75svh,820px);display:flex;flex-direction:column;align-items:center;position:relative;flex:none;container-type:inline-size}
-.intro{display:flex;align-items:center;justify-content:space-between;width:10.3em;height:1.36em;font-size:clamp(20px,5.4cqw,41px);font-weight:950;letter-spacing:-.05em;white-space:nowrap;line-height:1.25}
+.intro{display:flex;align-items:center;justify-content:space-between;width:10.3em;height:1.36em;font-size:clamp(19px,5.1cqw,38px);font-weight:950;letter-spacing:-.05em;white-space:nowrap;line-height:1.25}
 .sheep-head{display:block;width:1.53em;height:auto;flex:none;transform:rotate(-10deg)}
 .sheep-head:last-child{transform:scaleX(-1) rotate(-10deg)}
 .date{width:61%;margin-top:1.55%}
 .date img{display:block;width:100%;transform:rotate(-2deg)}
-.year-note{display:flex;align-items:center;justify-content:center;height:1.16em;margin-top:1.45%;color:var(--red);font-size:clamp(20px,5.3cqw,38px);font-weight:900;line-height:1;letter-spacing:.06em;text-indent:.06em;white-space:nowrap}
+.year-note{display:flex;align-items:center;justify-content:center;height:1.16em;margin-top:1.45%;color:var(--red);font-size:clamp(16px,4.2cqw,30px);font-weight:800;line-height:1;letter-spacing:.1em;text-indent:.1em;white-space:nowrap}
 .leap{width:100%;aspect-ratio:600/350;position:relative;margin-top:-1%;color:var(--ink)}
 .hero{position:absolute;width:81%;top:4%;left:9%;transform:rotate(-6deg);animation:float 5s ease-in-out infinite}
 @keyframes float{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-1.6%)}}
 .marks{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;font-family:Arial,sans-serif}
 /* Both languages share one box, so switching never moves the layout. */
-.headline{display:grid;place-items:center;width:77%;aspect-ratio:738/128;margin-top:-1.8%;transform:rotate(-1deg)}
+.headline{display:grid;place-items:center;width:77%;aspect-ratio:738/136;margin-top:-1.8%}
+.headline .en-only{transform:rotate(-1deg)}
 .headline img{display:block;width:100%}
 .start{margin-top:clamp(24px,5svh,65px)}
-.languages{display:flex;gap:1px;align-items:center;margin-top:clamp(6px,1.4svh,24px);font:700 .93rem/1.2 Arial,sans-serif}
+.languages{display:flex;gap:1px;align-items:center;margin-top:clamp(6px,1.4svh,24px);font:700 .8rem/1.2 Arial,sans-serif}
 .languages button{color:var(--muted);min-width:44px}
 .languages [aria-pressed=true]{color:var(--red)}
 html[lang=en] .year-note span{font:900 .68em/1 Arial,sans-serif;letter-spacing:.045em}
@@ -129,7 +130,7 @@ html[lang=en] .intro span{font:900 .62em/1 Arial,sans-serif;letter-spacing:-.035
 /* Tall phones have room for a larger print and bottom-aligned controls. */
 @media(max-aspect-ratio:3/5) and (min-height:650px) {
   .cover .poster{margin-block:auto}
-  .cover .intro{font-size:6.6cqw}
+  .cover .intro{font-size:6.2cqw}
   .cover .date{margin-top:3.8%;width:65%}
   .cover .year-note{margin-top:2%}
   .cover .leap{margin-block:.5% 3%}
