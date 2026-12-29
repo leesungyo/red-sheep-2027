@@ -7,12 +7,13 @@
     </filter>
   </defs>
   <g filter="url(#press)" stroke-width="17">
-    <!-- 붉: heavier stems, open counters and a common baseline. -->
-    <g id="bulk" transform="translate(4 2) rotate(-1.8 55 55)" fill="#1b1a20" stroke="none">
-      <path fill-rule="evenodd" d="M10 9 Q10 2 19 2 Q28 1 29 7 L29 10 L83 9 Q83 1 92 1 Q102 1 102 9 L101 32 Q101 40 94 40 L18 41 Q11 41 11 34 Z M29 21 L29 29 L83 28 L83 20 Z"/>
-      <path d="M9 46 Q0 46 0 53 Q0 61 10 61 L46 60 Q46 68 54 68 Q64 68 64 60 L102 59 Q112 59 111 52 Q111 45 102 45 Z"/>
-      <path d="M13 66 Q6 66 6 72 Q6 78 13 78 L35 78 L35 84 L14 84 Q6 84 6 91 L6 105 Q6 114 15 114 L48 113 Q55 113 55 107 Q55 101 48 101 L23 102 L23 96 L45 96 Q52 96 52 89 L52 74 Q52 66 44 66 Z"/>
-      <path d="M67 66 Q60 66 60 73 Q60 80 67 80 L87 79 L86 105 Q86 113 95 113 Q104 113 104 105 L105 74 Q105 65 96 65 Z"/>
+    <!-- 붉: stroked like its neighbours. Thick stems, slimmer bars, same cap line and baseline. -->
+    <g id="bulk" transform="translate(4 -2) rotate(.5 55 60)">
+      <path stroke-width="16" d="M18 9L18 38 M92 8L92 38"/>
+      <path stroke-width="13" d="M18 20.5L92 19.5 M18 40L92 39 M7 58L104 56.5 M55 58L55 67"/>
+      <path stroke-width="13" d="M14 76L45 75.5L45 91.5L15 92L15 108.5L48 108"/>
+      <path stroke-width="13" d="M65 76L92 75.5"/>
+      <path stroke-width="16" d="M91 77L90 106"/>
     </g>
     <!-- 은 -->
     <path transform="translate(124 2) rotate(2 55 60)" d="M56 11C9 11 11 47 56 46C100 46 103 10 56 11Z M9 66L105 64 M22 83L22 102L97 102"/>
