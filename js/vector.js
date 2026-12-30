@@ -1,8 +1,10 @@
+import {sceneSVG} from './scene.js?v=30';
 import {parts} from './shapes.js';
 
 // No bitmap, foreignObject, external font or remote reference. Hide the
 // filters by removing the filter attribute on the "sheep" group.
 export function sheepSVG(card=null, grain=true) {
+  if (card?.version===3) return sceneSVG(card.ids,grain);
   const pose=card?card.seed%3:1;
   const paths=parts(pose,card?.ids,card?.seed).map(({id,fill,d,matrix})=>{
     const transform=matrix?' transform="matrix('+matrix.map(v=>+v.toFixed(5)).join(' ')+')"':'';

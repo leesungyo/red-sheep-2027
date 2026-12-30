@@ -1,5 +1,6 @@
-import {describe,cleanName,petName,variation} from './model.js?v=6';
-import {labels} from './content.js?v=9';
+import {drawScene} from './print.js?v=30';
+import {describe,cleanName,petName,variation} from './model.js?v=30';
+import {labels} from './content.js?v=30';
 import {sheet,lamb} from './lamb.js';
 
 const font=' "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Arial,sans-serif';
@@ -41,12 +42,16 @@ export function postcard(canvas,state,year) {
       line(t.caption,owner?256:220,124,900,ink,1180);
     }
   }
-  const pose=seed%3;
-  ctx.save();ctx.translate(720,858);
-  ctx.rotate(rand()*.11-.105);
-  const zoom=.779+rand()*.026;
-  ctx.scale(zoom,zoom);ctx.translate(-722,-435);
-  lamb(ctx,pose,ids,seed);ctx.restore();
+  if (state.version===3) {
+    drawScene(ctx,ids,{x:90,y:420,width:1260,height:870});
+  } else {
+    const pose=seed%3;
+    ctx.save();ctx.translate(720,858);
+    ctx.rotate(rand()*.11-.105);
+    const zoom=.779+rand()*.026;
+    ctx.scale(zoom,zoom);ctx.translate(-722,-435);
+    lamb(ctx,pose,ids,seed);ctx.restore();
+  }
   line(words.join('  ·  '),1356,50,700,accent);
   ctx.font='800 74px'+font;
   if(ctx.measureText(greeting).width>1180) {
@@ -63,14 +68,31 @@ export function postcard(canvas,state,year) {
   return alt;
 }
 
-export function downloadPrint(canvas,notify) {
-  canvas.toBlob(blob=>{
+// Prepare before the tap so the browser retains its direct user gesture.
+// The same full-size PNG doubles as a long-press target in mobile webviews.
+let printRevision=0,printTimer;
+export function preparePrint(canvas,image,button,notify) {
+  const revision=++printRevision;
+  clearTimeout(printTimer);
+  button.disabled=true;
+  image.hidden=true;
+  if (image.src) {
+    URL.revokeObjectURL(image.src);
+    image.removeAttribute('src');
+  }
+  printTimer=setTimeout(()=>canvas.toBlob(blob=>{
+    if (revision!==printRevision) return;
     if (!blob) return notify('error');
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;a.download='2027-red-sheep.png';a.target='_blank';a.rel='noopener';
-    document.body.append(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-    notify('saving');
-  },'image/png');
+    image.src=URL.createObjectURL(blob);
+    image.hidden=false;
+    button.disabled=false;
+  },'image/png'),120);
+}
+
+export function downloadPrint(image,notify) {
+  if (!image.src) return notify('error');
+  const a=document.createElement('a');
+  a.href=image.src;a.download='2027-red-sheep.png';a.rel='noopener';
+  document.body.append(a);a.click();a.remove();
+  notify('saving');
 }

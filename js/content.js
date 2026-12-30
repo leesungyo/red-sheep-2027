@@ -24,13 +24,13 @@ export const labels = {
     toHome:'처음으로 돌아가양',reset:'선택 초기화',
     who:'당신의 이름을\n입력해주세양',owner:'이름 또는 닉네임',ownerNote:'입력한 이름은 저장 이미지와 공유 링크에 함께 표시돼양.',ownerNext:'입력했어양',skip:'건너뛰기',
     choose:'당신이 가장 이루고 싶은\n소망을 5개까지 골라주세양',
-    hint:'가장 중요한 소망부터 골라요. 칩을 잡아 던져 봐도 좋아요!',commit:'선택했어양',limit:'소망은 5개까지 고를 수 있어양!',
+    hint:'칩을 눌러 선택하거나 해제해요. 칩을 잡아 던져 봐도 좋아요!',commit:'선택했어양',limit:'소망은 5개까지 고를 수 있어양!',
     dance:'당신의 2027 정미년\n멋쟁이 양이 오고 있어양…',arrived:'짠! 당신의 2027 소망을 담은\n양이 왔습니다!',
     visit:'짠! 2027 소망을 담은\n양이 왔습니다!',ownerVisit:'짠! {owner}님의 2027 소망을 담은\n양이 왔습니다!',
     name:'양 이름을 지어주세양',privacy:'양 이름은 저장 이미지와 공유 링크에 함께 표시돼요.',
     save:'PNG 저장',link:'링크 복사',again:'다시 만들기',makeMine:'나도 만들기',copied:'연하장 링크를 복사했어양!',manual:'아래 주소를 길게 눌러 복사해 주세요.',
     invalid:'유효하지 않은 연하장 링크예요. 새로 만들어 보세요.',
-    offline:'공개 사이트에서 열면 링크를 공유할 수 있어요.',saving:'이미지를 열면 길게 눌러 저장할 수도 있어요.',error:'저장하지 못했어요. 다시 시도해 주세요.',
+    offline:'공개 사이트에서 열면 링크를 공유할 수 있어요.',saving:'연하장을 길게 눌러 저장할 수도 있어요.',error:'저장하지 못했어요. 다시 시도해 주세요.',
     caption:'멋쟁이 2027 정미년 양',ownerOf:'{owner}님의',ownerCaption:'{owner}님의 멋쟁이 2027 정미년 양',close:'새해 복 많이 받으세요!'
   },
   en:{
@@ -38,12 +38,12 @@ export const labels = {
     toHome:'Back to start',reset:'Reset',
     who:'What’s\nyour name?',owner:'Name or nickname',ownerNote:'Your name will appear in the image and the shared link.',ownerNext:'That’s me!',skip:'Skip',
     choose:'Pick up to 5 wishes\nfor the year ahead',
-    hint:'Pick your biggest wish first. Try tossing the words around!',commit:'All set!',limit:'Pick up to 5 wishes.',
+    hint:'Tap a wish to select or deselect it. Try tossing the words around!',commit:'All set!',limit:'Pick up to 5 wishes.',
     dance:'Your dashing red sheep\nis on its way…',arrived:'Ta-da! Your 2027 wishes\nhave taken shape!',
     visit:'Ta-da! These 2027 wishes\nhave taken shape!',ownerVisit:'Ta-da! {owner}’s 2027 wishes\nhave taken shape!',
     name:'Name your sheep',privacy:'The sheep’s name will appear in the image and the shared link.',
     save:'Save PNG',link:'Copy link',again:'Make another',makeMine:'Make my own',copied:'Card link copied!',manual:'Press and hold the link to copy it.',
-    invalid:'This link is incomplete. Create a new card.',offline:'Open the hosted site to share your card link.',saving:'If the image opens, press and hold to save it.',error:'Could not save. Please try again.',
+    invalid:'This link is incomplete. Create a new card.',offline:'Open the hosted site to share your card link.',saving:'You can also press and hold the card to save it.',error:'Could not save. Please try again.',
     caption:'Dashing red sheep of 2027',ownerOf:'{owner}’s',ownerCaption:'{owner}’s dashing red sheep of 2027',close:'Happy New Year!'
   }
 };

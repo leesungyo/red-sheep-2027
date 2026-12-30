@@ -1,4 +1,4 @@
-import {wishes} from './content.js?v=9';
+import {wishes} from './content.js?v=30';
 
 export const MAX = 5;
 export const byId = new Map(wishes.map(w => [w.id,w]));
@@ -11,14 +11,16 @@ export function petName(name,lang) {
   return lang==='ko' && code>=0 && code<11172 && code%28 ? clean+'이' : clean;
 }
 
-// Do not sort. The first choice determines the silhouette and the greeting.
+// Keep tap chronology intact while the user can still deselect a chip.
 export function toggle(ids,id) {
   if (ids.includes(id)) return ids.filter(key => key!==id);
   return ids.length<MAX && byId.has(id) ? [...ids,id] : ids;
 }
-export function randomSeed() {
-  return Math.floor(Math.random()*0x100000000);
-}
+// Fixed artwork order is independent of language, UI order and physical positions.
+const ranking = 'health friend love wealth achieve study job rise move grow luck free self passion change courage'.split(' ');
+export const printOrder = ids => [...ids].sort((a,b)=>ranking.indexOf(a)-ranking.indexOf(b));
+export const composeIds = ids => ids.length ? [ids[0],...printOrder(ids.slice(1))] : [];
+
 export function variation(seed) {
   return () => {
     seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
@@ -26,8 +28,9 @@ export function variation(seed) {
   };
 }
 // o is the person's name, n is the sheep's name. In v1 links n was the person's name.
-export function cardHash({ids,lang,seed,owner,name}) {
-  const data=new URLSearchParams({v:2,w:ids.join('.'),l:lang,s:seed.toString(36)});
+export function cardHash({ids,lang,version=3,seed,owner,name}) {
+  const data=version===3 ? new URLSearchParams({v:3,w:composeIds(ids).join("."),l:lang})
+    : new URLSearchParams({v:2,w:ids.join("."),l:lang,s:seed.toString(36)});
   if (cleanName(owner)) data.set('o',cleanName(owner));
   if (cleanName(name)) data.set('n',cleanName(name));
   return '#'+data.toString();
@@ -40,15 +43,18 @@ export function readCard(hash) {
   const data=new URLSearchParams(hash.replace(/^#/,''));
   const ids=(data.get('w') ?? '').split('.');
   const version=data.get('v'),lang=data.get('l'), raw=data.get('s') || '';
-  const seed=parseInt(raw,36);
-  if (!['1','2'].includes(version) || !['ko','en'].includes(lang)
-    || !/^[a-z0-9]{1,7}$/.test(raw) || seed>0xffffffff
+  const current=version==='3';
+  const seed=current ? 0 : parseInt(raw,36);
+  if (!['1','2','3'].includes(version) || !['ko','en'].includes(lang)
+    || (!current && (!/^[a-z0-9]{1,7}$/.test(raw) || seed>0xffffffff))
+    || ['w','v','l','o','n','s','m'].some(k=>data.getAll(k).length>1)
     || ids.length>MAX || ids.some(id=>!byId.has(id))
     || new Set(ids).size!==ids.length) return null;
   const old=version==='1';
-  return {shared:data.get('m')!=='1',ids,lang,seed,owner:cleanName(data.get(old?'n':'o')),name:old?'':cleanName(data.get('n'))};
+  return {version:Number(version),shared:data.get('m')!=='1',ids:current?composeIds(ids):ids,lang,seed,
+    owner:cleanName(data.get(old?'n':'o')),name:old?'':cleanName(data.get('n'))};
 }
 export function describe(card) {
   const {ids,lang}=card;
-  return {words:ids.map(id=>byId.get(id)[lang]),greeting:byId.get(ids[0]).blessing[lang]};
+  return {words:(card.version===3 ? printOrder(ids) : ids).map(id=>byId.get(id)[lang]),greeting:byId.get(ids[0]).blessing[lang]};
 }

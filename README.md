@@ -4,13 +4,15 @@
 
 [연하장 열기 · Open card](https://leesungyo.github.io/red-sheep-2027/)
 
-한국어와 영어로 소망을 1~5개 선택해 양을 만듭니다. 첫 소망이 꼬리와 덕담을 정합니다. 내 이름은 시작할 때, 양 이름은 결과 페이지에서 입력합니다. 둘 다 선택 사항이며 PNG와 공유 링크에 포함됩니다.
+한국어와 영어로 소망을 1~5개 선택해 양을 만듭니다. 소망 조합에 따라 16종의 그림에 작은 변화가 생깁니다. 내 이름은 시작할 때, 양 이름은 결과 페이지에서 입력합니다. 둘 다 선택 사항이며 PNG와 공유 링크에 포함됩니다.
 
 ## 코드 구조
 
 - `index.html`과 `styles/card.css`에서 화면과 색상을 수정합니다.
-- `js/content.js`와 `js/motifs.js`에 같은 키로 소망과 도형을 추가합니다.
-- `js/shapes.js`는 3가지 자세를 그리는 벡터 경로입니다.
+- `js/content.js`에 한국어와 영어 문구가 있습니다.
+- `js/plates.js`는 16가지 그림, `js/anchors.js`는 그 안에서 변경할 수 있는 위치입니다.
+- `js/details.js`에서 부위별 벡터를 편집합니다. `js/scene.js`는 겹치지 않게 조합하고 `js/print.js`는 화면과 PNG에 같은 질감을 입힙니다.
+- `js/shapes.js`와 `js/motifs.js`는 원형 춤과 예전 연하장 복원에 사용합니다.
 - `assets/red-sheep-flat.svg`는 필터 없이 편집할 수 있는 기본 양입니다.
 - `assets/headline.svg`는 메인 제목 '붉은 양 만들기'의 글자 도형입니다.
 - `assets/headline-bouncy.svg`는 10차에서 확정한 한글 레터링의 보존본입니다. 수정하거나 지우지 않습니다.
