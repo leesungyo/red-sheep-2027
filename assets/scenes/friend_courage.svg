@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1020" viewBox="0 0 1200 1020"><title>우정 + 용기</title>
-<g transform="translate(600 510) scale(0.9912) translate(-600.0 -575.6)"><g id="sheep-left"><g transform="translate(300 960) rotate(0) scale(0.91042 0.91042) translate(-603.80348 -920.29785)">
+<g transform="translate(600 510) scale(0.8544) translate(-685.4 -564.3)"><g id="sheep-left"><g transform="translate(300 960) rotate(0) scale(0.91042 0.91042) translate(-603.80348 -920.29785)">
 
 
 <g transform="translate(381 209) rotate(0) scale(0.58 0.58)">
@@ -48,7 +48,7 @@
 </g>
 </g>
 </g>
-</g></g><g id="sheep-right"><g transform="translate(900 960) rotate(0) scale(-0.91042 0.91042) translate(-603.80348 -920.29785)">
+</g></g><g id="sheep-right"><g transform="translate(900 960) rotate(0) scale(-0.91042 0.91042) translate(-603.80348 -920.29785)"><g transform="translate(590 0) scale(.84 1) translate(-590 0)"><g id="courage-cape"><path d="M589.5 310C470 282 390 290 330 310C230 338 158 282 30 338C62 386 34 426 58 474C78 522 42 562 70 618C150 578 214 626 294 594C350 570 410 602 478 562L589.5 390Z" fill="#1b191c"/><path d="M94 410C174 386 246 418 318 390C246 430 166 398 94 420Z" fill="#f8f9fd"/><path d="M110 518C190 494 262 530 342 502C262 542 182 510 110 528Z" fill="#f8f9fd"/></g></g>
 
 
 <g transform="translate(381 209) rotate(0) scale(0.58 0.58)">
@@ -97,5 +97,5 @@
 </g>
 </g>
 </g>
-</g></g></g>
+<g id="courage-knot"><g transform="translate(632 350) rotate(-6) scale(1.120 1.120)"><path d="M2 -4C-20 6 -40 26 -38 50C-37 64 -48 74 -44 92C-22 92 2 78 8 54C12 36 16 14 2 -4Z" fill="#1b191c"/><g transform="rotate(-8) scale(-1 .92)"><path d="M2 -4C-20 6 -40 26 -38 50C-37 64 -48 74 -44 92C-22 92 2 78 8 54C12 36 16 14 2 -4Z" fill="#1b191c"/></g><path d="M-14 18C-22 28 -27 38 -27 50C-22 40 -16 30 -10 22Z" fill="#f8f9fd"/><path d="M16 18C23 27 27 36 28 46C22 38 16 30 12 23Z" fill="#f8f9fd"/><path d="M-21 -4C-24 -22 -4 -20 2 -21C20 -23 27 -12 22 4C22 18 8 16 0 17C-16 19 -23 10 -21 -4Z" fill="#1b191c"/><path d="M-18 9C-8 17 8 17 19 8C8 24 -10 24 -18 9Z" fill="#f8f9fd"/></g></g></g></g></g>
 </svg>
