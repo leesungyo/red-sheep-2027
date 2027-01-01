@@ -1,6 +1,6 @@
-import {drawScene} from './print.js?v=30';
-import {describe,cleanName,petName,variation} from './model.js?v=30';
-import {labels} from './content.js?v=30';
+import {drawScene} from './print.js?v=36';
+import {describe,cleanName,petName,variation} from './model.js?v=36';
+import {labels} from './content.js?v=36';
 import {sheet,lamb} from './lamb.js';
 
 const font=' "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Arial,sans-serif';
@@ -42,8 +42,8 @@ export function postcard(canvas,state,year) {
       line(t.caption,owner?256:220,124,900,ink,1180);
     }
   }
-  if (state.version===3) {
-    drawScene(ctx,ids,{x:90,y:420,width:1260,height:870});
+  if (state.version>=3) {
+    drawScene(ctx,ids,{x:90,y:420,width:1260,height:870},state.version);
   } else {
     const pose=seed%3;
     ctx.save();ctx.translate(720,858);

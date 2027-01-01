@@ -1,7 +1,8 @@
-import {plates} from './plates.js?v=30';
-import {pins,sharesSpace,dye} from './anchors.js?v=30';
-import {preferences,detailPath} from './details.js?v=30';
-import {composeIds} from './model.js?v=30';
+import {plates} from './plates.js?v=36';
+import {pins,sharesSpace,dye} from './anchors.js?v=36';
+import {preferences,detailPath} from './details.js?v=36';
+import {pairBody} from './pairs.js?v=36';
+import {composeIds} from './model.js?v=36';
 
 // Exhaustive matching is inexpensive for at most four details. A squared cost
 // favours two small moves over a last resort. Fixed iteration order breaks ties.
@@ -69,8 +70,8 @@ const fibres='<defs><filter id="fibres" x="-6%" y="-6%" width="112%" height="112
   '<feColorMatrix in="fibre" type="saturate" values="0" result="gray"/>'+
   '<feComposite in="edge" in2="gray" operator="arithmetic" k1="0" k2="1" k3=".29" k4="-.135" result="print"/>'+
   '<feComposite in="print" in2="edge" operator="in"/></filter></defs>';
-export function sceneSVG(ids,grain=false) {
-  const body=sceneBody(resolveArt(ids));
+export function sceneSVG(ids,grain=false,version=3) {
+  const body=(version>=4 && pairBody(ids)) || sceneBody(resolveArt(ids));
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1020" viewBox="0 0 1200 1020">'+
     '<title>Red Sheep · 2027</title>'+(grain?fibres+'<g filter="url(#fibres)">'+body+'</g>':body)+'</svg>';
 }

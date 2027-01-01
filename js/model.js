@@ -1,4 +1,4 @@
-import {wishes} from './content.js?v=30';
+import {wishes} from './content.js?v=36';
 
 export const MAX = 5;
 export const byId = new Map(wishes.map(w => [w.id,w]));
@@ -28,8 +28,9 @@ export function variation(seed) {
   };
 }
 // o is the person's name, n is the sheep's name. In v1 links n was the person's name.
-export function cardHash({ids,lang,version=3,seed,owner,name}) {
-  const data=version===3 ? new URLSearchParams({v:3,w:composeIds(ids).join("."),l:lang})
+// v3 cards keep their first drawing. v4 adds the scenes in pairs.js.
+export function cardHash({ids,lang,version=4,seed,owner,name}) {
+  const data=version>=3 ? new URLSearchParams({v:version,w:composeIds(ids).join("."),l:lang})
     : new URLSearchParams({v:2,w:ids.join("."),l:lang,s:seed.toString(36)});
   if (cleanName(owner)) data.set('o',cleanName(owner));
   if (cleanName(name)) data.set('n',cleanName(name));
@@ -43,9 +44,9 @@ export function readCard(hash) {
   const data=new URLSearchParams(hash.replace(/^#/,''));
   const ids=(data.get('w') ?? '').split('.');
   const version=data.get('v'),lang=data.get('l'), raw=data.get('s') || '';
-  const current=version==='3';
+  const current=version==='3' || version==='4';
   const seed=current ? 0 : parseInt(raw,36);
-  if (!['1','2','3'].includes(version) || !['ko','en'].includes(lang)
+  if (!['1','2','3','4'].includes(version) || !['ko','en'].includes(lang)
     || (!current && (!/^[a-z0-9]{1,7}$/.test(raw) || seed>0xffffffff))
     || ['w','v','l','o','n','s','m'].some(k=>data.getAll(k).length>1)
     || ids.length>MAX || ids.some(id=>!byId.has(id))
@@ -56,5 +57,5 @@ export function readCard(hash) {
 }
 export function describe(card) {
   const {ids,lang}=card;
-  return {words:(card.version===3 ? printOrder(ids) : ids).map(id=>byId.get(id)[lang]),greeting:byId.get(ids[0]).blessing[lang]};
+  return {words:(card.version>=3 ? printOrder(ids) : ids).map(id=>byId.get(id)[lang]),greeting:byId.get(ids[0]).blessing[lang]};
 }

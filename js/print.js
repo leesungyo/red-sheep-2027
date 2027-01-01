@@ -1,10 +1,17 @@
-import {resolveArt,sceneBody} from './scene.js?v=30';
-import {variation} from './model.js?v=30';
+import {resolveArt,sceneBody} from './scene.js?v=36';
+import {pairBody} from './pairs.js?v=36';
+import {variation} from './model.js?v=36';
 
 // Only the path, group and transform subset produced by the art tools.
 // Synchronous Path2D keeps the card ready for Save even on slow connections.
 export function paintPaths(ctx,body) {
-  const styles=[{fill:'#000'}];
+  const styles=[{fill:'#000'}],clips=new Map();
+  body=body.replace(/<clipPath id="(\w+)">(.*?)<\/clipPath>/g,(_,id,inside)=>{
+    const shape=new Path2D();
+    for(const [,d,m] of inside.matchAll(/<path d="([^"]*)" transform="matrix\(([^)]*)\)"\/>/g)) shape.addPath(new Path2D(d),new DOMMatrix(m.split(' ').map(Number)));
+    clips.set(id,shape);
+    return '';
+  });
   for (const [tag] of body.matchAll(/<\/?(?:path|g)\b[^>]*>/g)) {
     if(tag.startsWith('</g')) {styles.pop();ctx.restore();continue}
     ctx.save();
@@ -16,8 +23,10 @@ export function paintPaths(ctx,body) {
       else if(fn==='scale') ctx.scale(a,b??a);
       else if(fn==='rotate') {
         ctx.translate(b||0,c||0);ctx.rotate(a*Math.PI/180);ctx.translate(-b||0,-c||0);
-      } else throw Error('Unsupported transform '+fn);
+      } else if(fn==='matrix') ctx.transform(...args.trim().split(/[, ]+/).map(Number));
+      else throw Error('Unsupported transform '+fn);
     }
+    if(attrs['clip-path']) ctx.clip(clips.get(attrs['clip-path'].slice(5,-1)));
     if(tag.startsWith('<g')) {styles.push(style);continue}
     const path=new Path2D(attrs.d);
     if(style.fill!=='none') {
@@ -61,14 +70,15 @@ function impress(canvas) {
 }
 
 let lastPrint;
-export function drawScene(ctx,ids,frame) {
-  const key=ids.join('.');
+export function drawScene(ctx,ids,frame,version=3) {
+  const scene=version>=4 ? pairBody(ids) : null;
+  const key=(scene?'pair:':'')+ids.join('.');
   if(lastPrint?.key!==key) {
     const canvas=lastPrint?.canvas ?? document.createElement('canvas');
     canvas.width=1440;canvas.height=1224;
     const brush=canvas.getContext('2d',{willReadFrequently:true});
     brush.scale(1.2,1.2);
-    paintPaths(brush,sceneBody(resolveArt(ids)));
+    paintPaths(brush,scene || sceneBody(resolveArt(ids)));
     brush.resetTransform();
     lastPrint={key,canvas,box:impress(canvas)};
   }

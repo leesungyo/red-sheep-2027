@@ -1,14 +1,15 @@
-import {labels,wishes} from './content.js?v=30';
-import {toggle,cardHash,makerHash,cleanName,composeIds,readCard} from './model.js?v=30';
+import {labels,wishes} from './content.js?v=36';
+import {toggle,cardHash,makerHash,cleanName,composeIds,readCard} from './model.js?v=36';
+import {hasPair,pairBody,loadPair} from './pairs.js?v=36';
 import {Tilt,WishField,allowMotion} from './physics.js?v=7';
 import {dance,prepareInk} from './lamb.js';
-import {postcard,preparePrint,downloadPrint} from './postcard.js?v=30';
+import {postcard,preparePrint,downloadPrint} from './postcard.js?v=36';
 
 const $=id=>document.getElementById(id);
 const art=new Image();
 art.src='./assets/lamb.jpg';
 const year=document.querySelector('.date img');
-const state={ids:[],lang:'ko',version:3,seed:0,owner:'',name:'',shared:false};
+const state={ids:[],lang:'ko',version:4,seed:0,owner:'',name:'',shared:false};
 let field,tilt,stopDance,noticeTimer;
 let motion=Promise.resolve();
 const t=key=>labels[state.lang][key];
@@ -78,6 +79,12 @@ function choose() {
   motion.then(()=>sensor.start());
 }
 function draw() {
+  const {ids,version}=state;
+  if (version>=4 && hasPair(ids) && pairBody(ids)===undefined) {
+    $('save').disabled=true;
+    loadPair(ids).then(()=>{if (state.ids===ids && !$('result').hidden) draw()});
+    return;
+  }
   $('caption').textContent=postcard($('card'),state,year);
   preparePrint($('card'),$('print-image'),$('save'),notify);
 }
@@ -95,9 +102,10 @@ function result() {
 }
 function begin() {
   if (!state.ids.length) return;
-  state.version=3;
+  state.version=4;
   state.seed=0;
   state.ids=composeIds(state.ids);
+  loadPair(state.ids);
   show('loading');
   stopDance=dance($('ring'),()=>{
     state.shared=false;

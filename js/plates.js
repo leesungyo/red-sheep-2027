@@ -146,7 +146,7 @@ export const plates = {
 <path id="love-bow" fill="none" stroke="#1b191c" stroke-width="35" stroke-linecap="round" stroke-linejoin="round" d="M877 -238C932 -148 1067 -137 1054 10C1047 91 1013 157 1014 232C1012 329 1103 399 1055 515C1020 599 931 592 869 707"/>
 <path id="love-shaft" fill="none" stroke="#1b191c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M481 219L1347 219"/>
 <path id="love-fletching" fill="#1b191c" d="M555 220L483 168L430 167L480 221L430 265L479 272Z"/>
-<path id="love-heart" fill="#e51838" d="M1264 218C1170 108 1312 52 1387 122Q1428 158 1503 215Q1445 262 1389 309C1288 400 1173 313 1264 218Z"/>
+<path id="love-heart" fill="#e51838" d="M1262 218C1217 204 1177 168 1180 111C1183 47 1231 13 1294 18C1368 24 1432 99 1494 158C1513 176 1529 197 1529 218C1529 242 1505 267 1489 284C1427 349 1374 423 1290 419C1219 416 1176 372 1183 310C1188 263 1226 232 1262 218Z"/>
 </g>
 <path id="love-front-near" fill="#e51838" d="M309 153C212 131 142 175 49 196C-86 227 -95 350 36 383C173 419 297 339 396 312C480 288 519 260 551 267C602 273 618 196 571 185C507 170 448 242 395 235C333 227 174 331 81 285Q145 259 207 244L336 234Z"/>
 <path id="love-grip" fill="#e51838" d="M977 292C985 251 1057 249 1065 280C1077 315 1039 353 990 344Z"/>
@@ -699,7 +699,8 @@ export const plates = {
 </g>
   </g>
 </g>`,
-  courage: `<g transform="translate(381 209) rotate(0) scale(0.58 0.58)">
+  courage: `<g id="courage-cape"><path d="M589.5 310C470 282 390 290 330 310C230 338 158 282 30 338C62 386 34 426 58 474C78 522 42 562 70 618C150 578 214 626 294 594C350 570 410 602 478 562L589.5 390Z" fill="#1b191c"/><path d="M94 410C174 386 246 418 318 390C246 430 166 398 94 420Z" fill="#f8f9fd"/><path d="M110 518C190 494 262 530 342 502C262 542 182 510 110 528Z" fill="#f8f9fd"/></g>
+<g transform="translate(381 209) rotate(0) scale(0.58 0.58)">
 <g>
 <g id="courage-art">
 <path id="courage-hind-far" fill="#e51838" d="M378 645C395 819 542 868 582 967C606 1025 709 1063 681 1159C653 1258 843 1231 840 1185C835 1110 758 1054 746 968C730 855 618 821 581 705Z"/>
@@ -744,5 +745,6 @@ export const plates = {
 </g>
 </g>
 </g>
-</g>`
+</g>
+<g id="courage-knot"><g transform="translate(632 350) rotate(-6) scale(1.120 1.120)"><path d="M2 -4C-20 6 -40 26 -38 50C-37 64 -48 74 -44 92C-22 92 2 78 8 54C12 36 16 14 2 -4Z" fill="#1b191c"/><g transform="rotate(-8) scale(-1 .92)"><path d="M2 -4C-20 6 -40 26 -38 50C-37 64 -48 74 -44 92C-22 92 2 78 8 54C12 36 16 14 2 -4Z" fill="#1b191c"/></g><path d="M-14 18C-22 28 -27 38 -27 50C-22 40 -16 30 -10 22Z" fill="#f8f9fd"/><path d="M16 18C23 27 27 36 28 46C22 38 16 30 12 23Z" fill="#f8f9fd"/><path d="M-21 -4C-24 -22 -4 -20 2 -21C20 -23 27 -12 22 4C22 18 8 16 0 17C-16 19 -23 10 -21 -4Z" fill="#1b191c"/><path d="M-18 9C-8 17 8 17 19 8C8 24 -10 24 -18 9Z" fill="#f8f9fd"/></g></g>`
 };
