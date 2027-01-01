@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1020" viewBox="0 0 1200 1020"><title>우정 + 용기</title>
+<g transform="translate(600 510) scale(0.9912) translate(-600.0 -575.6)"><g id="sheep-left"><g transform="translate(300 960) rotate(0) scale(0.91042 0.91042) translate(-603.80348 -920.29785)">
+
+
+<g transform="translate(381 209) rotate(0) scale(0.58 0.58)">
+<g>
+<g id="courage-art">
+<path id="courage-hind-far" fill="#e51838" d="M378 645C395 819 542 868 582 967C606 1025 709 1063 681 1159C653 1258 843 1231 840 1185C835 1110 758 1054 746 968C730 855 618 821 581 705Z"/>
+<path id="courage-hind-near" fill="#e51838" d="M284 618C253 778 59 813 52 959C46 1098 -100 1093 -92 1183C-88 1230 71 1242 73 1182C78 1034 160 1077 194 976C228 875 376 846 451 766Z"/>
+<g id="courage-trunk">
+<g id="courage-body" transform="translate(0 1200) rotate(-90)">
+    <path id="courage-torso" fill="#e51838" d="M327 351C342 249 446 150 593 151C671 151 726 171 771 219C812 263 847 279 913 249C971 222 997 292 1050 230L1139 332C1122 364 1146 380 1149 421Q1152 449 1103 465C1042 496 970 558 892 617C818 707 712 584 646 567C578 545 548 589 507 584C341 553 303 456 327 351Z"/>
+  </g>
+  <g transform="translate(-131 479) rotate(-3 340 296)">
+    <path id="courage-tail" fill="#e51838" d="M391 341Q348 344 310 354C210 382 176 272 231 218C249 198 269 205 271 231C275 269 302 259 321 274Q354 297 406 241Z"/>
+  </g>
+    <path fill="#e51838" d="M256 348C194 295 225 262 218 205C217 187 192 121 276 57C346 4 465 24 494 107C514 163 482 194 531 256L578 337L352 510Z"/>
+    <path fill="#e51838" d="M459 389Q504 449 555 503C598 550 601 569 588 640C570 714 624 775 536 821C488 848 464 786 415 704Z"/>
+</g>
+<path id="courage-elbow-far" fill="#e51838" d="M453 192C537 85 684 188 799 282C896 363 933 401 848 494C785 563 687 622 593 665C500 707 458 607 547 555C606 521 686 510 747 411C719 409 581 354 482 345Z"/>
+<path id="courage-elbow-near" fill="#e51838" d="M293 153C224 124 87 216 -40 288C-171 363 -136 444 -55 506C25 568 47 637 169 675C271 708 295 620 195 562C126 522 87 475 23 403Q132 375 296 319Z"/>
+<g id="courage-head" transform="translate(353 33) rotate(-20) scale(3.02 3.02) translate(-152 -80)">
+<g id="courage-inner-side" transform="translate(190 52) rotate(5) scale(.313 .36) translate(-1293 -192)">
+<path id="courage-ear-far" fill="#e51838" d="M1293 192Q1323 148 1361 139C1403 130 1451 84 1434 145Q1422 206 1335 229Z"/>
+</g>
+<path id="courage-face" fill="#e51838" d="M83 86C81 51 105 24 131 16C151 10 167 10 188 19C212 29 225 56 216 84C209 103 210 119 201 131C193 143 172 139 160 131C145 121 131 134 109 123Q84 111 83 86Z"/>
+<g id="courage-outer-side" transform="translate(119 56) rotate(-12) scale(.47 .425) translate(-1185 -188)">
+<path id="courage-ear-near" fill="#e51838" d="M1111 218C1049 196 984 122 1012 84C1029 51 1086 98 1130 98C1184 97 1198 135 1229 171L1179 237Z"/>
+<path id="courage-ear-inner" fill="#f8f9fd" d="M1053 112Q1118 152 1138 151Q1178 181 1182 213Q1178 217 1160 198Q1081 178 1053 112Z"/>
+</g>
+<g id="courage-gaze" transform="translate(138 76) scale(.413 .402) rotate(-33) translate(-1257 -307)">
+<path id="courage-eye" fill="#f8f9fd" d="M1234 279Q1286 284 1280 337Q1235 326 1234 279Z"/>
+<g id="courage-focus" transform="translate(-9 -8)">
+<path id="courage-pupil" fill="#1b191c" d="M1266 304Q1278 306 1274 334L1262 329Q1257 317 1266 304Z"/>
+</g>
+</g>
+<g id="courage-far-gaze" transform="translate(201 72) scale(-.277 .34) rotate(-33) translate(-1257 -307)">
+<path id="courage-far-eye" fill="#f8f9fd" d="M1234 279Q1286 284 1280 337Q1235 326 1234 279Z"/>
+<g id="courage-far-focus" transform="translate(-13 -10)">
+<path id="courage-far-pupil" fill="#1b191c" d="M1266 304Q1278 306 1274 334L1262 329Q1257 317 1266 304Z"/>
+</g>
+</g>
+<g id="courage-muzzle" transform="translate(189 130) rotate(4) scale(.613 .51) translate(-1310 -431)">
+<path id="courage-nose" fill="#1b191c" d="M1296 420Q1300 415 1309 423L1323 422Q1320 444 1301 445Z"/>
+</g>
+
+</g>
+</g>
+</g>
+</g>
+</g></g><g id="sheep-right"><g transform="translate(900 960) rotate(0) scale(-0.91042 0.91042) translate(-603.80348 -920.29785)">
+
+
+<g transform="translate(381 209) rotate(0) scale(0.58 0.58)">
+<g>
+<g id="courage-art-2">
+<path id="courage-hind-far-2" fill="#e51838" d="M378 645C395 819 542 868 582 967C606 1025 709 1063 681 1159C653 1258 843 1231 840 1185C835 1110 758 1054 746 968C730 855 618 821 581 705Z"/>
+<path id="courage-hind-near-2" fill="#e51838" d="M284 618C253 778 59 813 52 959C46 1098 -100 1093 -92 1183C-88 1230 71 1242 73 1182C78 1034 160 1077 194 976C228 875 376 846 451 766Z"/>
+<g id="courage-trunk-2">
+<g id="courage-body-2" transform="translate(0 1200) rotate(-90)">
+    <path id="courage-torso-2" fill="#e51838" d="M327 351C342 249 446 150 593 151C671 151 726 171 771 219C812 263 847 279 913 249C971 222 997 292 1050 230L1139 332C1122 364 1146 380 1149 421Q1152 449 1103 465C1042 496 970 558 892 617C818 707 712 584 646 567C578 545 548 589 507 584C341 553 303 456 327 351Z"/>
+  </g>
+  <g transform="translate(-131 479) rotate(-3 340 296)">
+    <path id="courage-tail-2" fill="#e51838" d="M391 341Q348 344 310 354C210 382 176 272 231 218C249 198 269 205 271 231C275 269 302 259 321 274Q354 297 406 241Z"/>
+  </g>
+    <path fill="#e51838" d="M256 348C194 295 225 262 218 205C217 187 192 121 276 57C346 4 465 24 494 107C514 163 482 194 531 256L578 337L352 510Z"/>
+    <path fill="#e51838" d="M459 389Q504 449 555 503C598 550 601 569 588 640C570 714 624 775 536 821C488 848 464 786 415 704Z"/>
+</g>
+<path id="courage-elbow-far-2" fill="#e51838" d="M453 192C537 85 684 188 799 282C896 363 933 401 848 494C785 563 687 622 593 665C500 707 458 607 547 555C606 521 686 510 747 411C719 409 581 354 482 345Z"/>
+<path id="courage-elbow-near-2" fill="#e51838" d="M293 153C224 124 87 216 -40 288C-171 363 -136 444 -55 506C25 568 47 637 169 675C271 708 295 620 195 562C126 522 87 475 23 403Q132 375 296 319Z"/>
+<g id="courage-head-2" transform="translate(353 33) rotate(-20) scale(3.02 3.02) translate(-152 -80)">
+<g id="courage-inner-side-2" transform="translate(190 52) rotate(5) scale(.313 .36) translate(-1293 -192)">
+<path id="courage-ear-far-2" fill="#e51838" d="M1293 192Q1323 148 1361 139C1403 130 1451 84 1434 145Q1422 206 1335 229Z"/>
+</g>
+<path id="courage-face-2" fill="#e51838" d="M83 86C81 51 105 24 131 16C151 10 167 10 188 19C212 29 225 56 216 84C209 103 210 119 201 131C193 143 172 139 160 131C145 121 131 134 109 123Q84 111 83 86Z"/>
+<g id="courage-outer-side-2" transform="translate(119 56) rotate(-12) scale(.47 .425) translate(-1185 -188)">
+<path id="courage-ear-near-2" fill="#e51838" d="M1111 218C1049 196 984 122 1012 84C1029 51 1086 98 1130 98C1184 97 1198 135 1229 171L1179 237Z"/>
+<path id="courage-ear-inner-2" fill="#f8f9fd" d="M1053 112Q1118 152 1138 151Q1178 181 1182 213Q1178 217 1160 198Q1081 178 1053 112Z"/>
+</g>
+<g id="courage-gaze-2" transform="translate(138 76) scale(.413 .402) rotate(-33) translate(-1257 -307)">
+<path id="courage-eye-2" fill="#f8f9fd" d="M1234 279Q1286 284 1280 337Q1235 326 1234 279Z"/>
+<g id="courage-focus-2" transform="translate(-9 -8)">
+<path id="courage-pupil-2" fill="#1b191c" d="M1266 304Q1278 306 1274 334L1262 329Q1257 317 1266 304Z"/>
+</g>
+</g>
+<g id="courage-far-gaze-2" transform="translate(201 72) scale(-.277 .34) rotate(-33) translate(-1257 -307)">
+<path id="courage-far-eye-2" fill="#f8f9fd" d="M1234 279Q1286 284 1280 337Q1235 326 1234 279Z"/>
+<g id="courage-far-focus-2" transform="translate(-13 -10)">
+<path id="courage-far-pupil-2" fill="#1b191c" d="M1266 304Q1278 306 1274 334L1262 329Q1257 317 1266 304Z"/>
+</g>
+</g>
+<g id="courage-muzzle-2" transform="translate(189 130) rotate(4) scale(.613 .51) translate(-1310 -431)">
+<path id="courage-nose-2" fill="#1b191c" d="M1296 420Q1300 415 1309 423L1323 422Q1320 444 1301 445Z"/>
+</g>
+
+</g>
+</g>
+</g>
+</g>
+</g></g></g>
+</svg>
