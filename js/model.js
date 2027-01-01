@@ -1,4 +1,4 @@
-import {wishes} from './content.js?v=36';
+import {wishes} from './content.js?v=37';
 
 export const MAX = 5;
 export const byId = new Map(wishes.map(w => [w.id,w]));

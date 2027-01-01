@@ -4,8 +4,8 @@
 //   m  positions "a b c d e f"        c  clips "drawing,position;..."
 //   i  pieces    "drawing,position[,clip...]"
 //   s  scenes    {first_second_...: [scale, x, y, piece, piece, ...]}
-import {composeIds} from './model.js?v=36';
-const art=1;
+import {composeIds} from './model.js?v=37';
+const art=2;
 let mix,waiting;
 export function loadMix() {
   if (mix!==undefined) return Promise.resolve();

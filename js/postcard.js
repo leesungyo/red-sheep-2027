@@ -1,6 +1,6 @@
-import {drawScene} from './print.js?v=36';
-import {describe,cleanName,petName,variation} from './model.js?v=36';
-import {labels} from './content.js?v=36';
+import {drawScene} from './print.js?v=37';
+import {describe,cleanName,petName,variation} from './model.js?v=37';
+import {labels} from './content.js?v=37';
 import {sheet,lamb} from './lamb.js';
 
 const font=' "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Arial,sans-serif';

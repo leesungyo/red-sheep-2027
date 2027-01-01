@@ -1,6 +1,6 @@
-import {resolveArt,sceneBody} from './scene.js?v=36';
-import {pairBody} from './pairs.js?v=36';
-import {variation} from './model.js?v=36';
+import {resolveArt,sceneBody} from './scene.js?v=37';
+import {pairBody} from './pairs.js?v=37';
+import {variation} from './model.js?v=37';
 
 // Only the path, group and transform subset produced by the art tools.
 // Synchronous Path2D keeps the card ready for Save even on slow connections.

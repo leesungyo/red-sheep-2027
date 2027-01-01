@@ -1,4 +1,4 @@
-import {sceneSVG} from './scene.js?v=36';
+import {sceneSVG} from './scene.js?v=37';
 import {parts} from './shapes.js';
 
 // No bitmap, foreignObject, external font or remote reference. Hide the

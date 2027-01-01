@@ -1,8 +1,8 @@
-import {plates} from './plates.js?v=36';
-import {pins,sharesSpace,dye} from './anchors.js?v=36';
-import {preferences,detailPath} from './details.js?v=36';
-import {pairBody} from './pairs.js?v=36';
-import {composeIds} from './model.js?v=36';
+import {plates} from './plates.js?v=37';
+import {pins,sharesSpace,dye} from './anchors.js?v=37';
+import {preferences,detailPath} from './details.js?v=37';
+import {pairBody} from './pairs.js?v=37';
+import {composeIds} from './model.js?v=37';
 
 // Exhaustive matching is inexpensive for at most four details. A squared cost
 // favours two small moves over a last resort. Fixed iteration order breaks ties.

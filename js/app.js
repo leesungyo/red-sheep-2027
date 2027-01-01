@@ -1,9 +1,9 @@
-import {labels,wishes} from './content.js?v=36';
-import {toggle,cardHash,makerHash,cleanName,composeIds,readCard} from './model.js?v=36';
-import {hasPair,pairBody,loadPair} from './pairs.js?v=36';
+import {labels,wishes} from './content.js?v=37';
+import {toggle,cardHash,makerHash,cleanName,composeIds,readCard} from './model.js?v=37';
+import {hasPair,pairBody,loadPair} from './pairs.js?v=37';
 import {Tilt,WishField,allowMotion} from './physics.js?v=7';
 import {dance,prepareInk} from './lamb.js';
-import {postcard,preparePrint,downloadPrint} from './postcard.js?v=36';
+import {postcard,preparePrint,downloadPrint} from './postcard.js?v=37';
 
 const $=id=>document.getElementById(id);
 const art=new Image();

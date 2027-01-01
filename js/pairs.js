@@ -1,8 +1,8 @@
-import {loadMix,mixBody} from './mix.js?v=36';
+import {loadMix,mixBody} from './mix.js?v=37';
 
 // Hand-drawn scenes for two wishes. The key is "first_second", so order matters.
 // Add an SVG to assets/scenes, then add its name here. Raise "art" when a drawing changes.
-const art=3;
+const art=4;
 const scenes=new Set([
   'love_change','free_wealth','wealth_free','free_achieve','achieve_free',
   'health_achieve','friend_courage','health_rise','love_free','luck_change','love_achieve',
